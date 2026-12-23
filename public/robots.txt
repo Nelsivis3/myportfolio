@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nelsonsivisstum.vercel.app/sitemap.xml

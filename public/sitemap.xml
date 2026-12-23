@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:xhtml="http://www.w3.org/1999/xhtml"
+>
+  <url>
+    <loc>https://nelsonsivisstum.vercel.app/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://nelsonsivisstum.vercel.app/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://nelsonsivisstum.vercel.app/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nelsonsivisstum.vercel.app/" />
+  </url>
+  <url>
+    <loc>https://nelsonsivisstum.vercel.app/en/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://nelsonsivisstum.vercel.app/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://nelsonsivisstum.vercel.app/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nelsonsivisstum.vercel.app/" />
+  </url>
+  <url>
+    <loc>https://nelsonsivisstum.vercel.app/proyectos/whodesk/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://nelsonsivisstum.vercel.app/proyectos/whodesk/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://nelsonsivisstum.vercel.app/en/projects/whodesk/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nelsonsivisstum.vercel.app/proyectos/whodesk/" />
+  </url>
+  <url>
+    <loc>https://nelsonsivisstum.vercel.app/en/projects/whodesk/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://nelsonsivisstum.vercel.app/proyectos/whodesk/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://nelsonsivisstum.vercel.app/en/projects/whodesk/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nelsonsivisstum.vercel.app/proyectos/whodesk/" />
+  </url>
+  <url>
+    <loc>https://nelsonsivisstum.vercel.app/proyectos/ragnar-suplementos/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://nelsonsivisstum.vercel.app/proyectos/ragnar-suplementos/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://nelsonsivisstum.vercel.app/en/projects/ragnar-suplementos/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nelsonsivisstum.vercel.app/proyectos/ragnar-suplementos/" />
+  </url>
+  <url>
+    <loc>https://nelsonsivisstum.vercel.app/en/projects/ragnar-suplementos/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://nelsonsivisstum.vercel.app/proyectos/ragnar-suplementos/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://nelsonsivisstum.vercel.app/en/projects/ragnar-suplementos/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nelsonsivisstum.vercel.app/proyectos/ragnar-suplementos/" />
+  </url>
+</urlset>

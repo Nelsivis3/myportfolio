@@ -1,0 +1,218 @@
+import { useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
+import {
+  EDUCATION,
+  PROFILE,
+  PROJECTS,
+  STACK_GROUPS,
+  UI_COPY,
+  type Lang,
+} from '../data';
+
+interface CvModalProps {
+  isOpen: boolean;
+  lang: Lang;
+  onClose: () => void;
+}
+
+export function CvModal({ isOpen, lang, onClose }: CvModalProps) {
+  const dialogRef = useRef<HTMLDivElement | null>(null);
+  const previouslyFocusedRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    previouslyFocusedRef.current = document.activeElement as HTMLElement | null;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const getFocusable = () =>
+      Array.from(
+        dialogRef.current?.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        ) ?? []
+      );
+
+    const focusFrame = window.requestAnimationFrame(() => {
+      dialogRef.current?.focus();
+    });
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        onClose();
+        return;
+      }
+      if (e.key !== 'Tab') return;
+      const focusable = getFocusable();
+      if (focusable.length === 0) {
+        e.preventDefault();
+        dialogRef.current?.focus();
+        return;
+      }
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const active = document.activeElement;
+      if (e.shiftKey) {
+        if (active === first || active === dialogRef.current) {
+          e.preventDefault();
+          last.focus();
+        }
+      } else if (active === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      window.cancelAnimationFrame(focusFrame);
+      document.body.style.overflow = prevOverflow;
+      document.removeEventListener('keydown', onKeyDown);
+      previouslyFocusedRef.current?.focus?.();
+    };
+  }, [isOpen, onClose]);
+
+  if (!isOpen || typeof document === 'undefined') return null;
+
+  const ui = UI_COPY[lang];
+  const cvHref = PROFILE.cvUrl[lang];
+
+  return createPortal(
+    <div
+      id="cv-modal"
+      className="modal-root"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="cv-modal-title"
+    >
+      <div
+        id="cv-modal-backdrop"
+        className="modal-backdrop"
+        onClick={onClose}
+        aria-hidden="true"
+      />
+
+      <div
+        ref={dialogRef}
+        className="modal-panel modal-panel--cv"
+        tabIndex={-1}
+      >
+        <div id="cv-modal-toolbar" className="modal-toolbar">
+          <h2 id="cv-modal-title" className="modal-toolbar-title">
+            {ui.cvModalTitle}
+          </h2>
+          <div className="modal-toolbar-actions">
+            <a href={cvHref} download className="modal-print-btn">
+              {ui.cvDownloadPdf}
+            </a>
+            <button
+              type="button"
+              className="modal-ghost-btn"
+              onClick={() => window.print()}
+            >
+              {ui.cvPrint}
+            </button>
+            <button
+              type="button"
+              className="modal-close-btn"
+              onClick={onClose}
+              aria-label={ui.closeAria}
+            >
+              <span aria-hidden="true">×</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="cv-paper" className="cv-paper">
+          <div className="cv-header">
+            <h3 className="cv-name">{PROFILE.fullName}</h3>
+            <p className="cv-role">{ui.cvRole}</p>
+            <p className="cv-contact">
+              {PROFILE.location} · {PROFILE.phone} ·{' '}
+              <a href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>
+              <br />
+              <a
+                href={PROFILE.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {PROFILE.githubHandle}
+              </a>{' '}
+              ·{' '}
+              <a
+                href={PROFILE.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {PROFILE.linkedinHandle}
+              </a>{' '}
+              ·{' '}
+              <a href="/" target="_blank" rel="noopener noreferrer">
+                {PROFILE.site}
+              </a>
+            </p>
+          </div>
+
+          <div>
+            <h4 className="cv-section-title">{ui.cvSecProfile}</h4>
+            <p className="cv-text">{ui.cvProfile}</p>
+          </div>
+
+          <div>
+            <h4 className="cv-section-title">{ui.cvSecSkills}</h4>
+            {STACK_GROUPS.map((group) => (
+              <p key={group.id} className="cv-text">
+                <strong>{group.title[lang]}:</strong>{' '}
+                {group.items.map((item) => item.name).join(', ')}
+              </p>
+            ))}
+          </div>
+
+          <div>
+            <h4 className="cv-section-title">{ui.cvSecProjects}</h4>
+            {PROJECTS.map((project) => {
+              const copy = project.copy[lang];
+              return (
+                <div key={project.key} className="cv-project">
+                  <p className="cv-row-between">
+                    <span className="cv-row-title">
+                      {copy.title} — {copy.subtitle}
+                    </span>
+                    <span className="cv-row-date">{copy.period}</span>
+                  </p>
+                  <ul className="cv-bullets">
+                    {copy.cvBullets.map((bullet, idx) => (
+                      <li key={idx}>{bullet}</li>
+                    ))}
+                  </ul>
+                </div>
+              );
+            })}
+          </div>
+
+          <div>
+            <h4 className="cv-section-title">{ui.cvSecEdu}</h4>
+            {EDUCATION.map((item) => (
+              <p key={item.id} className="cv-row-between">
+                <span>
+                  <strong>{item.title[lang]}</strong> — {item.sub[lang]}
+                </span>
+                <span className="cv-row-date">{item.date[lang]}</span>
+              </p>
+            ))}
+          </div>
+
+          <div>
+            <h4 className="cv-section-title">{ui.cvSecOther}</h4>
+            <p className="cv-text">{ui.cvBrosta}</p>
+            <p className="cv-text cv-mt-1">
+              <strong>{ui.langTitle}:</strong> {ui.langEs} {ui.langEsLvl} ·{' '}
+              {ui.langEn} {ui.langEnLvl}
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>,
+    document.body
+  );
+}
