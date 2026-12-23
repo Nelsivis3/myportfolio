@@ -22,8 +22,17 @@ export function CvModal({ isOpen, lang, onClose }: CvModalProps) {
   useEffect(() => {
     if (!isOpen) return;
     previouslyFocusedRef.current = document.activeElement as HTMLElement | null;
+    dialogRef.current?.focus();
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+
+    const rootEl = document.getElementById('root');
+    const hadInert = rootEl?.hasAttribute('inert') ?? false;
+    const prevAriaHidden = rootEl?.getAttribute('aria-hidden') ?? null;
+    if (rootEl) {
+      rootEl.setAttribute('inert', '');
+      rootEl.setAttribute('aria-hidden', 'true');
+    }
 
     const getFocusable = () =>
       Array.from(
@@ -31,10 +40,6 @@ export function CvModal({ isOpen, lang, onClose }: CvModalProps) {
           'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
         ) ?? []
       );
-
-    const focusFrame = window.requestAnimationFrame(() => {
-      dialogRef.current?.focus();
-    });
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -65,9 +70,16 @@ export function CvModal({ isOpen, lang, onClose }: CvModalProps) {
 
     document.addEventListener('keydown', onKeyDown);
     return () => {
-      window.cancelAnimationFrame(focusFrame);
       document.body.style.overflow = prevOverflow;
       document.removeEventListener('keydown', onKeyDown);
+      if (rootEl) {
+        if (!hadInert) rootEl.removeAttribute('inert');
+        if (prevAriaHidden === null) {
+          rootEl.removeAttribute('aria-hidden');
+        } else {
+          rootEl.setAttribute('aria-hidden', prevAriaHidden);
+        }
+      }
       previouslyFocusedRef.current?.focus?.();
     };
   }, [isOpen, onClose]);

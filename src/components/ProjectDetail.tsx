@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { UI_COPY, type Lang, type ProjectEntry } from '../data';
 import { ArrowLeftIcon, GitHubIcon, TechIcon } from './Icons';
 
@@ -10,10 +10,15 @@ interface ProjectDetailProps {
 
 export function ProjectDetail({ project, lang, onBack }: ProjectDetailProps) {
   const [imgSrc, setImgSrc] = useState<string>(project.img);
+  const headingRef = useRef<HTMLHeadingElement | null>(null);
 
   useEffect(() => {
     setImgSrc(project.img);
   }, [project]);
+
+  useEffect(() => {
+    headingRef.current?.focus({ preventScroll: true });
+  }, [project.key]);
 
   const handleImgError = () => {
     if (imgSrc !== project.fallback) setImgSrc(project.fallback);
@@ -32,7 +37,12 @@ export function ProjectDetail({ project, lang, onBack }: ProjectDetailProps) {
 
       <header className="pd-header">
         <p className="pd-eyebrow">{eyebrow}</p>
-        <h1 id="pd-title" className="pd-title">
+        <h1
+          id="pd-title"
+          className="pd-title"
+          tabIndex={-1}
+          ref={headingRef}
+        >
           {copy.title}
         </h1>
         {copy.subtitle && <p className="pd-subtitle">{copy.subtitle}</p>}

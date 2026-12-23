@@ -5,10 +5,11 @@ Portfolio personal con estética editorial monocromática (**Dirección B**): mo
 ## Características
 
 - **Rutas limpias y prerender por ruta:** `/`, `/en/`, `/proyectos/whodesk/`, `/proyectos/ragnar-suplementos/` y sus equivalentes en inglés (`/en/projects/...`). El HTML de cada ruta se genera en el build con React SSR e hidrata en el cliente.
-- **SEO completo:** títulos y descripciones por página, canonical, hreflang ES/EN + `x-default`, Open Graph, Twitter Cards, JSON-LD (`Person` y `CreativeWork`), favicons, `robots.txt` y `sitemap.xml`.
+- **Detección automática de idioma:** al abrir `/` o una ruta de proyecto en español, detecta el idioma/región del navegador y redirige a `/en/...` si prefiere inglés. Respeta la elección manual guardada en `localStorage` (`ns_lang`) y no redirige a crawlers ni scrapers sociales.
+- **SEO completo:** títulos y descripciones por página, canonical, hreflang ES/EN + `x-default`, Open Graph, Twitter Cards, JSON-LD (`Person` y `CreativeWork`), favicons, `robots.txt`, `404.html` y `sitemap.xml` generado automáticamente en cada build.
 - **Rendimiento:** fuentes locales con subconjunto latino, imágenes optimizadas en WebP con `srcset` y fallback SVG local, sin dependencias externas en runtime.
 - **CV real:** descarga directa de `public/cv.pdf` (ES) y `public/cv-en.pdf` (EN), más una vista previa imprimible accesible con foco atrapado/restaurado.
-- **Accesibilidad:** skip link, enlaces semánticos, focus visible, modal con `role="dialog"` y cierre con Escape, `prefers-reduced-motion` y textos alternativos.
+- **Accesibilidad:** skip link, enlaces semánticos, focus visible, fondo `inert` mientras el modal está abierto, foco al detalle/lista de proyectos, cierre con Escape, `prefers-reduced-motion` y textos alternativos.
 
 ## Estructura
 
@@ -18,10 +19,11 @@ Portfolio personal con estética editorial monocromática (**Dirección B**): mo
 ├── package.json
 ├── tsconfig.json
 ├── vercel.json
+├── .github/workflows/ci.yml
 ├── public/
 │   ├── cv.pdf / cv-en.pdf
 │   ├── favicon.svg / favicon.ico / favicon-32.png / apple-touch-icon.png
-│   ├── robots.txt / sitemap.xml
+│   ├── robots.txt / 404.html
 │   ├── fonts/ (IBM Plex subset latino + licencia OFL)
 │   └── img/ (capturas optimizadas + fallback + social previews)
 ├── scripts/
@@ -60,11 +62,11 @@ El build ejecuta:
 1. `tsc --noEmit` (chequeo de tipos).
 2. `vite build` (cliente + assets en `dist/`).
 3. `vite build --ssr src/entry-server.tsx --outDir dist-ssr` (bundle SSR temporal).
-4. `node scripts/prerender.mjs` (genera el HTML de las 6 rutas y elimina `dist-ssr`).
+4. `node scripts/prerender.mjs` (genera el HTML de las 6 rutas, `dist/sitemap.xml` y elimina `dist-ssr`).
 
 ## Despliegue en Vercel
 
-El proyecto se detecta como Vite (build `npm run build`, salida `dist`). `vercel.json` activa `trailingSlash` para que las URLs canónicas con `/` final coincidan con las carpetas prerenderizadas y define cache para assets, fuentes e imágenes.
+El proyecto se detecta como Vite (build `npm run build`, salida `dist`). `vercel.json` activa `trailingSlash` para que las URLs canónicas con `/` final coincidan con las carpetas prerenderizadas, agrega headers de seguridad y define cache para assets, fuentes e imágenes. El workflow de GitHub Actions (`.github/workflows/ci.yml`) corre `npm ci` y `npm run build` en cada push/PR.
 
 ## Personalización rápida
 

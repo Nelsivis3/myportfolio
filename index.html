@@ -22,6 +22,91 @@
     <meta name="robots" content="index,follow" />
     <!--/app-head-->
 
+    <!-- Detecta idioma/región del navegador y redirige las rutas en español si prefiere inglés -->
+    <script>
+      (function () {
+        try {
+          var ua = navigator.userAgent || '';
+          if (
+            /bot|crawler|spider|crawl|googlebot|bingbot|yandex|duckduckbot|baiduspider|facebookexternalhit|twitterbot|linkedinbot|whatsapp|slackbot|telegrambot|discordbot|embedly|pinterest/i.test(
+              ua
+            )
+          ) {
+            return;
+          }
+
+          var p = window.location.pathname || '/';
+          if (p.charAt(p.length - 1) !== '/') p += '/';
+          var target = null;
+          if (p === '/') {
+            target = '/en/';
+          } else if (p.indexOf('/proyectos/') === 0) {
+            target = '/en/projects/' + p.slice('/proyectos/'.length);
+          }
+          if (!target) return;
+
+          var saved = '';
+          try {
+            saved = localStorage.getItem('ns_lang') || '';
+          } catch (_) {}
+
+          var lang = saved === 'es' || saved === 'en' ? saved : '';
+          if (!lang) {
+            var tags =
+              navigator.languages && navigator.languages.length
+                ? navigator.languages
+                : [navigator.language || ''];
+            for (var i = 0; i < tags.length; i++) {
+              var code = String(tags[i] || '').toLowerCase();
+              if (code.indexOf('es') === 0) {
+                lang = 'es';
+                break;
+              }
+              if (code.indexOf('en') === 0) {
+                lang = 'en';
+                break;
+              }
+            }
+          }
+
+          if (!lang) {
+            var primary = String(
+              (navigator.languages && navigator.languages[0]) ||
+                navigator.language ||
+                ''
+            ).toLowerCase();
+            var region = primary.split('-')[1] || '';
+            var esRegions = {
+              AR: 1, BO: 1, CL: 1, CO: 1, CR: 1, CU: 1, DO: 1, EC: 1,
+              ES: 1, GT: 1, HN: 1, MX: 1, NI: 1, PA: 1, PE: 1, PR: 1,
+              PY: 1, SV: 1, UY: 1, VE: 1
+            };
+            if (esRegions[region.toUpperCase()]) {
+              lang = 'es';
+            } else {
+              try {
+                var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+                lang =
+                  /^America\/(Argentina|Buenos_Aires|Cordoba|Mendoza|Montevideo|Santiago|Lima|Bogota|Caracas|Asuncion|La_Paz|Guayaquil|Mexico_City|Panama|San_Juan|Santo_Domingo|Havana|Tegucigalpa|Managua|San_Salvador|Guatemala|Costa_Rica)/.test(
+                    tz
+                  )
+                    ? 'es'
+                    : 'en';
+              } catch (_) {
+                lang = 'en';
+              }
+            }
+          }
+
+          if (lang === 'en') {
+            window.location.replace(
+              target + (window.location.search || '') + (window.location.hash || '')
+            );
+          }
+        } catch (_) {}
+      })();
+    </script>
+
     <!-- Evita FOUC aplicando el tema guardado antes del primer paint -->
     <script>
       (function () {

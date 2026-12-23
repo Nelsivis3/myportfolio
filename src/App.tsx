@@ -64,6 +64,8 @@ export function App({ initialRoute = { lang: 'es', projectKey: null } }: AppProp
   const pendingScrollYRef = useRef<number | null>(null);
   const homeScrollRef = useRef<number>(0);
   const selectedProjectRef = useRef<ProjectEntry | null>(initialProject);
+  const lastProjectKeyRef = useRef<ProjectEntry['key'] | null>(initialProject?.key ?? null);
+  const pendingFocusProjectRef = useRef<ProjectEntry['key'] | null>(null);
   const clickLockTimerRef = useRef<number | null>(null);
   const toastTimerRef = useRef<number | null>(null);
   const copyTimerRef = useRef<number | null>(null);
@@ -132,6 +134,11 @@ export function App({ initialRoute = { lang: 'es', projectKey: null } }: AppProp
     } catch {
       // Entornos embebidos pueden restringir history.pushState
     }
+    try {
+      window.localStorage.setItem('ns_lang', nextLang);
+    } catch {
+      // Sin acceso a storage
+    }
     setLang(nextLang);
   }, [lang, selectedProject]);
 
@@ -188,6 +195,8 @@ export function App({ initialRoute = { lang: 'es', projectKey: null } }: AppProp
       clickLockRef.current = false;
       pendingScrollRef.current = null;
       pendingScrollYRef.current = null;
+      pendingFocusProjectRef.current = null;
+      lastProjectKeyRef.current = project.key;
       if (selectedProject === null) {
         homeScrollRef.current =
           window.scrollY || window.pageYOffset || 0;
@@ -208,6 +217,7 @@ export function App({ initialRoute = { lang: 'es', projectKey: null } }: AppProp
     clickLockRef.current = true;
     pendingScrollRef.current = 'proyectos';
     pendingScrollYRef.current = null;
+    pendingFocusProjectRef.current = lastProjectKeyRef.current;
     setSelectedProject(null);
     setActiveSection('proyectos');
     try {
@@ -225,6 +235,7 @@ export function App({ initialRoute = { lang: 'es', projectKey: null } }: AppProp
       if (selectedProject !== null) {
         pendingScrollRef.current = id;
         pendingScrollYRef.current = null;
+        pendingFocusProjectRef.current = null;
         setSelectedProject(null);
         try {
           window.history.pushState(null, '', `${homePath(lang)}#${id}`);
@@ -278,6 +289,7 @@ export function App({ initialRoute = { lang: 'es', projectKey: null } }: AppProp
         if (wasProject) {
           pendingScrollRef.current = null;
           pendingScrollYRef.current = homeScrollRef.current;
+          pendingFocusProjectRef.current = lastProjectKeyRef.current;
           clickLockRef.current = true;
         } else if (SECTION_IDS.includes(hashId)) {
           pendingScrollRef.current = hashId;
@@ -401,6 +413,21 @@ export function App({ initialRoute = { lang: 'es', projectKey: null } }: AppProp
 
     return () => window.cancelAnimationFrame(rafId);
   }, [selectedProject, routeTick, updateActiveFromScroll]);
+
+  // Restaura el foco en la fila del proyecto al volver del detalle
+  useEffect(() => {
+    if (selectedProject !== null) return;
+    const projectKey = pendingFocusProjectRef.current;
+    if (!projectKey) return;
+    const rafId = window.requestAnimationFrame(() => {
+      pendingFocusProjectRef.current = null;
+      const row = document.querySelector<HTMLElement>(
+        `[data-project="${projectKey}"]`
+      );
+      row?.focus({ preventScroll: true });
+    });
+    return () => window.cancelAnimationFrame(rafId);
+  }, [selectedProject, routeTick]);
 
   // Limpieza de timers de scroll / toast / copiado al desmontar
   useEffect(() => {
@@ -580,6 +607,7 @@ export function App({ initialRoute = { lang: 'es', projectKey: null } }: AppProp
                   <a
                     key={project.key}
                     className="project-row"
+                    data-project={project.key}
                     href={projectPath(lang, project.key)}
                     onClick={(e) => {
                       if (

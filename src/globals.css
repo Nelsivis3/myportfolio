@@ -1431,6 +1431,10 @@ img {
   color: var(--text-muted);
 }
 
+.pd-title:focus {
+  outline: none;
+}
+
 .pd-title {
   margin: 0;
   font-family: var(--font-serif);

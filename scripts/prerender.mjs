@@ -9,7 +9,7 @@ const serverDir = join(projectRoot, 'dist-ssr');
 const templatePath = join(distDir, 'index.html');
 const serverEntry = pathToFileURL(join(serverDir, 'entry-server.js')).href;
 
-const { render, getAllRoutes, routePath } = await import(serverEntry);
+const { render, getAllRoutes, getPageMeta, routePath } = await import(serverEntry);
 const template = await readFile(templatePath, 'utf8');
 
 if (!template.includes('<!--app-head-->')) {
@@ -45,6 +45,56 @@ for (const route of routes) {
   rendered += 1;
   console.log(`prerendered ${path} -> ${outFile.replace(projectRoot, '.')}`);
 }
+
+const escapeXml = (value) =>
+  String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+
+const lastmod = new Date().toISOString().slice(0, 10);
+const sitemapEntries = routes.map((route) => {
+  const meta = getPageMeta(route);
+  const priority = route.projectKey
+    ? route.lang === 'es'
+      ? '0.8'
+      : '0.7'
+    : route.lang === 'es'
+      ? '1.0'
+      : '0.9';
+  const alternates = meta.alternates
+    .map(
+      (alternate) =>
+        `    <xhtml:link rel="alternate" hreflang="${alternate.lang}" href="${escapeXml(alternate.href)}" />`
+    )
+    .join('\n');
+  const xDefault = `    <xhtml:link rel="alternate" hreflang="x-default" href="${escapeXml(meta.alternates[0].href)}" />`;
+
+  return [
+    '  <url>',
+    `    <loc>${escapeXml(meta.canonical)}</loc>`,
+    `    <lastmod>${lastmod}</lastmod>`,
+    '    <changefreq>monthly</changefreq>',
+    `    <priority>${priority}</priority>`,
+    alternates,
+    xDefault,
+    '  </url>',
+  ].join('\n');
+});
+
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:xhtml="http://www.w3.org/1999/xhtml"
+>
+${sitemapEntries.join('\n')}
+</urlset>
+`;
+
+await writeFile(join(distDir, 'sitemap.xml'), sitemap, 'utf8');
+console.log(`sitemap.xml generado con ${routes.length} URLs`);
 
 await rm(serverDir, { recursive: true, force: true });
 console.log(`\n${rendered} rutas prerenderizadas.`);
