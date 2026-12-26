@@ -346,18 +346,18 @@ export const PROJECTS: ProjectEntry[] = [
         title: 'Whodesk',
         subtitle: 'Sistema de tickets de soporte con asistente de IA',
         cardSummary:
-          'Aplicación de soporte estilo Freshdesk con roles, historial de auditoría, base de conocimiento y un asistente que responde con fuentes. Un único servicio Django sirve la API y el frontend.',
+          'Plataforma de soporte estilo Freshdesk con feed público de tickets, comunidad, consultas frecuentes y un asistente que responde con fuentes. Un único servicio Django sirve la API y el frontend.',
         period: 'Nov 2026',
         overview:
-          'Aplicación de soporte estilo Freshdesk con roles, historial de auditoría, base de conocimiento y un asistente que responde con fuentes. Un único servicio Django sirve la API y el frontend.',
+          'Plataforma de soporte estilo Freshdesk con feed público de tickets, comunidad, consultas frecuentes y un asistente que responde con fuentes. Un único servicio Django sirve la API y el frontend.',
         problem:
-          'Las consultas de soporte llegan dispersas y se pierde quién las atiende, en qué estado están y qué se respondió.',
+          'Las consultas de soporte llegan dispersas y se pierde quién las atiende, en qué estado están y qué se respondió. Además, la comunidad no tenía un espacio público para explorar casos y ayudar.',
         solution:
-          'API REST en Django con tres roles (cliente, agente y administrador), máquina de estados, notas privadas e historial inmutable de cada cambio. Un asistente busca en la base de conocimiento y responde con fuentes, o se abstiene si no tiene información.',
+          'API REST en Django con tres roles (cliente, agente y administrador), máquina de estados, notas privadas e historial inmutable de cada cambio. Cualquier visitante explora tickets públicos y consultas frecuentes; al iniciar sesión puede abrir tickets, responder en la comunidad, seguir usuarios y organizar grupos. Un asistente busca en las consultas frecuentes y responde con fuentes, o se abstiene si no tiene información.',
         technicalDetails: [
           'Tres roles con permisos por objeto, máquina de estados y notas privadas; cada cambio y su auditoría se guardan juntos.',
-          'Un servicio Django con reglas atómicas, PostgreSQL y frontend HTML/CSS/ES modules.',
-          'El asistente responde con fuentes a clientes y sugiere respuestas a agentes. Solo consulta artículos públicos y notas de resolución; el código arma las fuentes y el LLM por API es opcional.',
+          'Un servicio Django con reglas atómicas, SQLite efímero en la demo gratuita de Render y PostgreSQL opcional, más frontend HTML/CSS/ES modules.',
+          'El asistente responde con fuentes a clientes y sugiere respuestas a agentes. Solo consulta consultas frecuentes públicas y notas de resolución; el código arma las fuentes y el LLM por API es opcional.',
           'Sesión con CSRF para el frontend y JWT para clientes externos. BM25 evita descargar modelos, pero no entiende paráfrasis.',
           'El umbral de abstención se calibró tras un criterio inicial con 64 % de falsas abstenciones.',
         ],
@@ -374,18 +374,18 @@ export const PROJECTS: ProjectEntry[] = [
         title: 'Whodesk',
         subtitle: 'Support ticketing system with an AI assistant',
         cardSummary:
-          'A Freshdesk-style help desk with roles, audit logs, a knowledge base, and a source-citing assistant. A single Django service serves both the API and the frontend.',
+          'A Freshdesk-style support platform with a public ticket feed, community, FAQs, and a source-citing assistant. A single Django service serves both the API and the frontend.',
         period: 'Nov 2026',
         overview:
-          'A Freshdesk-style help desk with roles, audit logs, a knowledge base, and a source-citing assistant. A single Django service serves both the API and the frontend.',
+          'A Freshdesk-style support platform with a public ticket feed, community, FAQs, and a source-citing assistant. A single Django service serves both the API and the frontend.',
         problem:
-          'Support inquiries arrive scattered, making it easy to lose track of ownership, ticket status, and previous replies.',
+          'Support inquiries arrive scattered, making it easy to lose track of ownership, ticket status, and previous replies. The community also lacked a public space to browse cases and help.',
         solution:
-          'Django REST API with three roles (customer, agent, admin), a state machine, private notes, and an immutable audit log for every change. An assistant searches the knowledge base and cites its sources, or abstains when it lacks information.',
+          'Django REST API with three roles (customer, agent, admin), a state machine, private notes, and an immutable audit log for every change. Any visitor can browse public tickets and FAQs; signing in unlocks opening tickets, replying in the community, following users, and organizing groups. An assistant searches the FAQs and cites its sources, or abstains when it lacks information.',
         technicalDetails: [
           'Three roles with object-level permissions, a state machine, and private notes; every change and its audit record are saved together.',
-          'Single Django service with atomic rules, PostgreSQL, and an HTML/CSS/ES modules frontend.',
-          'The assistant answers customers with sources and suggests drafts to agents. It only queries public articles and resolution notes; the backend builds the citations and an LLM API is optional.',
+          'Single Django service with atomic rules, ephemeral SQLite on the free Render demo and optional PostgreSQL, plus an HTML/CSS/ES modules frontend.',
+          'The assistant answers customers with sources and suggests drafts to agents. It only queries public FAQs and resolution notes; the backend builds the citations and an LLM API is optional.',
           'CSRF session auth for the frontend and JWT for external clients. BM25 avoids downloading models, though it does not handle paraphrasing.',
           'The abstention threshold was calibrated after an initial heuristic produced 64% false abstentions.',
         ],
