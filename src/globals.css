@@ -443,7 +443,8 @@ img {
   width: 24px;
   height: 1px;
   background-color: var(--border-strong);
-  transition: width 0.26s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.22s ease;
+  /* Sin transición de width: animar width obliga a layout en cada frame */
+  transition: background-color 0.22s ease;
 }
 
 .desktop-nav-link:hover {
@@ -467,6 +468,17 @@ img {
   width: 52px;
   height: 1.5px;
   background-color: var(--text-primary);
+}
+
+/* Durante el scroll desactiva transiciones de hover/reveal para no recalcular estilos cada frame */
+html.is-scrolling a,
+html.is-scrolling a *,
+html.is-scrolling button,
+html.is-scrolling button *,
+html.is-scrolling .tech-chip,
+html.is-scrolling .tech-chip *,
+html.is-scrolling .reveal {
+  transition-duration: 0s !important;
 }
 
 /* ---------- Controles inferiores de barra lateral ---------- */

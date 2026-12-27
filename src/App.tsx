@@ -412,12 +412,25 @@ export function App({ initialRoute = { lang: 'es', projectKey: null } }: AppProp
   // Listeners de scroll y resize para actualizar la sección activa (scroll-spy)
   useEffect(() => {
     let rafId = 0;
+    let scrollIdleTimer = 0;
+    const root = document.documentElement;
     const schedule = () => {
       if (rafId) return;
       rafId = window.requestAnimationFrame(() => {
         rafId = 0;
         updateActiveFromScroll();
       });
+    };
+
+    const handleScroll = () => {
+      // Mientras se hace scroll evita transiciones de hover/reveal que obligan a recalcular estilos
+      root.classList.add('is-scrolling');
+      if (scrollIdleTimer) window.clearTimeout(scrollIdleTimer);
+      scrollIdleTimer = window.setTimeout(() => {
+        scrollIdleTimer = 0;
+        root.classList.remove('is-scrolling');
+      }, 140);
+      schedule();
     };
 
     const handleResize = () => {
@@ -430,7 +443,7 @@ export function App({ initialRoute = { lang: 'es', projectKey: null } }: AppProp
     };
 
     measureSections();
-    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('scroll', handleScroll, { passive: true });
     window.addEventListener('resize', handleResize, { passive: true });
     window.addEventListener('wheel', releaseClickLock, { passive: true });
     window.addEventListener('touchstart', releaseClickLock, { passive: true });
@@ -462,11 +475,13 @@ export function App({ initialRoute = { lang: 'es', projectKey: null } }: AppProp
     return () => {
       cancelled = true;
       if (rafId) window.cancelAnimationFrame(rafId);
+      if (scrollIdleTimer) window.clearTimeout(scrollIdleTimer);
+      root.classList.remove('is-scrolling');
       resizeObserver?.disconnect();
       if (document.fonts) {
         document.fonts.removeEventListener('loadingdone', remeasure);
       }
-      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('resize', handleResize);
       window.removeEventListener('wheel', releaseClickLock);
       window.removeEventListener('touchstart', releaseClickLock);
