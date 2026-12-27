@@ -10,14 +10,40 @@ const templatePath = join(distDir, 'index.html');
 const serverEntry = pathToFileURL(join(serverDir, 'entry-server.js')).href;
 
 const { render, getAllRoutes, getPageMeta, routePath } = await import(serverEntry);
-const template = await readFile(templatePath, 'utf8');
+const rawTemplate = await readFile(templatePath, 'utf8');
 
-if (!template.includes('<!--app-head-->')) {
+if (!rawTemplate.includes('<!--app-head-->')) {
   throw new Error('No se encontró el marcador <!--app-head--> en dist/index.html');
 }
-if (!/<div id="root">\s*<\/div>/.test(template)) {
+if (!/<div id="root">\s*<\/div>/.test(rawTemplate)) {
   throw new Error('No se encontró <div id="root"></div> en dist/index.html');
 }
+
+// Inlinea el CSS crítico para eliminar una petición bloqueante en el primer render.
+const stylesheetHrefs = [];
+const template = await (async () => {
+  const matches = [...rawTemplate.matchAll(/<link[^>]*rel="stylesheet"[^>]*>/g)];
+  let result = rawTemplate;
+  let inlinedCss = '';
+  for (const match of matches) {
+    const tag = match[0];
+    const href = tag.match(/href="([^"]+)"/)?.[1];
+    if (!href || !href.startsWith('/assets/')) continue;
+    const css = await readFile(join(distDir, href.slice(1)), 'utf8').then(
+      (value) => value.replace(/<\/style/gi, '<\\/style')
+    );
+    inlinedCss += css;
+    result = result.replace(tag, '');
+    stylesheetHrefs.push(href.slice(1));
+  }
+  if (inlinedCss) {
+    result = result.replace(
+      /<script type="module"/,
+      () => `<style>${inlinedCss}</style>\n    <script type="module"`
+    );
+  }
+  return result;
+})();
 
 const routes = getAllRoutes();
 let rendered = 0;
@@ -30,7 +56,7 @@ for (const route of routes) {
     .replace(/<html lang="[^"]*">/, `<html lang="${lang}">`)
     .replace(
       /<!--app-head-->[\s\S]*?<!--\/app-head-->/,
-      `<!--app-head-->\n    ${head}\n    <!--/app-head-->`
+      `\n    ${head}\n    `
     )
     .replace(/<div id="root">\s*<\/div>/, `<div id="root">${html}</div>`);
 
@@ -95,6 +121,11 @@ ${sitemapEntries.join('\n')}
 
 await writeFile(join(distDir, 'sitemap.xml'), sitemap, 'utf8');
 console.log(`sitemap.xml generado con ${routes.length} URLs`);
+
+for (const href of stylesheetHrefs) {
+  await rm(join(distDir, href), { force: true });
+  console.log(`CSS inlineado y archivo eliminado: /${href}`);
+}
 
 await rm(serverDir, { recursive: true, force: true });
 console.log(`\n${rendered} rutas prerenderizadas.`);

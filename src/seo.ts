@@ -190,7 +190,9 @@ function setMetaTag(
     el.setAttribute(attr, key);
     document.head.appendChild(el);
   }
-  el.setAttribute('content', content);
+  if (el.getAttribute('content') !== content) {
+    el.setAttribute('content', content);
+  }
 }
 
 function setCanonical(href: string): void {
@@ -200,7 +202,9 @@ function setCanonical(href: string): void {
     el.rel = 'canonical';
     document.head.appendChild(el);
   }
-  el.href = href;
+  if (el.getAttribute('href') !== href) {
+    el.href = href;
+  }
 }
 
 function setAlternate(lang: string, href: string): void {
@@ -213,7 +217,9 @@ function setAlternate(lang: string, href: string): void {
     el.hreflang = lang;
     document.head.appendChild(el);
   }
-  el.href = href;
+  if (el.getAttribute('href') !== href) {
+    el.href = href;
+  }
 }
 
 function setJsonLd(id: string, data: Record<string, unknown> | undefined): void {
@@ -229,14 +235,19 @@ function setJsonLd(id: string, data: Record<string, unknown> | undefined): void 
     script.id = id;
     document.head.appendChild(script);
   }
-  script.textContent = JSON.stringify(data);
+  const json = JSON.stringify(data);
+  if (script.textContent !== json) {
+    script.textContent = json;
+  }
 }
 
 export function applyPageMeta(route: PageRoute): void {
   if (typeof document === 'undefined') return;
   const meta = getPageMeta(route);
 
-  document.title = meta.title;
+  if (document.title !== meta.title) {
+    document.title = meta.title;
+  }
   setMetaTag('name', 'description', meta.description);
   setCanonical(meta.canonical);
   for (const alternate of meta.alternates) {

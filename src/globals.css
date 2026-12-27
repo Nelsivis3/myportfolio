@@ -5,51 +5,76 @@
    ========================================================= */
 
 @font-face {
-  font-family: 'IBM Plex Mono';
+  font-family: 'Portfolio Mono';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url('/fonts/ibm-plex-mono-400.woff2') format('woff2');
+  src: url('/fonts/portfolio-mono-400.woff2') format('woff2');
 }
 
 @font-face {
-  font-family: 'IBM Plex Mono';
+  font-family: 'Portfolio Mono';
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  src: url('/fonts/ibm-plex-mono-500.woff2') format('woff2');
+  src: url('/fonts/portfolio-mono-500.woff2') format('woff2');
 }
 
 @font-face {
-  font-family: 'IBM Plex Sans';
+  font-family: 'Portfolio Sans';
   font-style: normal;
   font-weight: 400 600;
   font-display: swap;
-  src: url('/fonts/ibm-plex-sans.woff2') format('woff2');
+  src: url('/fonts/portfolio-sans.woff2') format('woff2');
 }
 
 @font-face {
-  font-family: 'IBM Plex Serif';
-  font-style: italic;
-  font-weight: 400;
-  font-display: swap;
-  src: url('/fonts/ibm-plex-serif-400-italic.woff2') format('woff2');
-}
-
-@font-face {
-  font-family: 'IBM Plex Serif';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url('/fonts/ibm-plex-serif-500.woff2') format('woff2');
-}
-
-@font-face {
-  font-family: 'IBM Plex Serif';
+  font-family: 'Portfolio Serif';
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url('/fonts/ibm-plex-serif-600.woff2') format('woff2');
+  src: url('/fonts/portfolio-serif-600.woff2') format('woff2');
+}
+
+/* Fallbacks con métricas equivalentes para minimizar el layout shift durante el swap */
+@font-face {
+  font-family: 'Portfolio Sans Fallback';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: local('Arial'), local('Liberation Sans'), local('Nimbus Sans'),
+    local('Noto Sans'), local('DejaVu Sans');
+  size-adjust: 102%;
+  ascent-override: 100.5%;
+  descent-override: 26.96%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Portfolio Serif Fallback';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: local('Times New Roman'), local('Liberation Serif'),
+    local('Nimbus Roman'), local('Georgia'), local('Noto Serif'),
+    local('DejaVu Serif');
+  size-adjust: 114.5%;
+  ascent-override: 89.52%;
+  descent-override: 24.02%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Portfolio Mono Fallback';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: local('Menlo'), local('Consolas'), local('Liberation Mono'),
+    local('Noto Sans Mono'), local('DejaVu Sans Mono');
+  size-adjust: 102.5%;
+  ascent-override: 100%;
+  descent-override: 26.83%;
+  line-gap-override: 0%;
 }
 
 :root {
@@ -69,9 +94,12 @@
   --spotlight-color: rgba(17, 17, 17, 0.045);
   --spotlight-mid: rgba(17, 17, 17, 0.018);
 
-  --font-serif: 'IBM Plex Serif', Georgia, 'Times New Roman', serif;
-  --font-sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-serif: 'Portfolio Serif', 'Portfolio Serif Fallback', Georgia,
+    'Times New Roman', serif;
+  --font-sans: 'Portfolio Sans', 'Portfolio Sans Fallback', system-ui,
+    -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'Portfolio Mono', 'Portfolio Mono Fallback', ui-monospace,
+    SFMono-Regular, Menlo, monospace;
 
   --sidebar-width: clamp(320px, 32vw, 440px);
 }
@@ -132,14 +160,19 @@
 }
 
 html {
-  scroll-behavior: smooth;
   background-color: var(--bg);
   color: var(--text-primary);
   font-family: var(--font-sans);
   overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   cursor: default;
+}
+
+/* Solo reserva el gutter si el navegador usa scrollbars clásicas (evita el salto al abrir el modal) */
+html.has-scrollbar-gutter {
+  scrollbar-gutter: stable;
 }
 
 body {
@@ -148,6 +181,7 @@ body {
   color: var(--text-primary);
   font-family: var(--font-sans);
   overflow-x: hidden;
+  overflow-x: clip;
   cursor: default;
   transition: background-color 180ms ease, color 180ms ease;
 }
@@ -162,6 +196,13 @@ button,
 [role='button'],
 summary {
   cursor: pointer;
+}
+
+a,
+button,
+[role='button'],
+summary {
+  touch-action: manipulation;
 }
 
 button {
@@ -237,6 +278,7 @@ img {
   pointer-events: none;
   z-index: 35;
   opacity: 0;
+  contain: strict;
   will-change: transform, opacity;
   transform: translate3d(-9999px, -9999px, 0);
   background: radial-gradient(
@@ -269,8 +311,7 @@ img {
   position: sticky;
   top: 0;
   z-index: 40;
-  background-color: rgb(var(--bg-rgb) / 0.95);
-  backdrop-filter: blur(8px);
+  background-color: var(--bg);
   border-bottom: 1px solid var(--border);
 }
 
@@ -1256,7 +1297,6 @@ img {
   position: fixed;
   inset: 0;
   background-color: rgba(0, 0, 0, 0.65);
-  backdrop-filter: blur(2px);
 }
 
 .modal-panel {

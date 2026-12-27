@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { memo, useEffect, useState } from 'react';
 import {
   NAV_ITEMS,
   PROFILE,
@@ -20,21 +20,25 @@ interface SidebarProps {
   onToggleTheme: () => void;
 }
 
-function formatArgentinaTime(): string {
+const argentinaTimeFormatter = (() => {
   try {
-    const formatter = new Intl.DateTimeFormat('es-AR', {
+    return new Intl.DateTimeFormat('es-AR', {
       timeZone: 'America/Argentina/Buenos_Aires',
       hour: '2-digit',
       minute: '2-digit',
       hourCycle: 'h23',
     });
-    return 'ART ' + formatter.format(new Date());
   } catch {
-    return 'ART UTC-3';
+    return null;
   }
+})();
+
+function formatArgentinaTime(): string {
+  if (!argentinaTimeFormatter) return 'ART UTC-3';
+  return 'ART ' + argentinaTimeFormatter.format(new Date());
 }
 
-export function Sidebar({
+export const Sidebar = memo(function Sidebar({
   activeSection,
   lang,
   theme,
@@ -199,4 +203,4 @@ export function Sidebar({
       </aside>
     </>
   );
-}
+});

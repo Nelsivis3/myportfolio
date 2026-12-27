@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { memo, useEffect, useRef, useState } from 'react';
 import { UI_COPY, type Lang, type ProjectEntry } from '../data';
 import { ArrowLeftIcon, GitHubIcon, TechIcon } from './Icons';
 
@@ -8,7 +8,7 @@ interface ProjectDetailProps {
   onBack: () => void;
 }
 
-export function ProjectDetail({ project, lang, onBack }: ProjectDetailProps) {
+export const ProjectDetail = memo(function ProjectDetail({ project, lang, onBack }: ProjectDetailProps) {
   const [imgSrc, setImgSrc] = useState<string>(project.img);
   const headingRef = useRef<HTMLHeadingElement | null>(null);
 
@@ -129,4 +129,4 @@ export function ProjectDetail({ project, lang, onBack }: ProjectDetailProps) {
       </div>
     </article>
   );
-}
+});

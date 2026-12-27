@@ -40,6 +40,17 @@ interface AppProps {
   initialRoute?: PageRoute;
 }
 
+// Posición absoluta en el documento sin verse afectada por transforms (p. ej. .reveal)
+function getDocumentTop(el: HTMLElement): number {
+  let top = 0;
+  let node: HTMLElement | null = el;
+  while (node && node !== document.body) {
+    top += node.offsetTop;
+    node = node.offsetParent instanceof HTMLElement ? node.offsetParent : null;
+  }
+  return top;
+}
+
 export function App({ initialRoute = { lang: 'es', projectKey: null } }: AppProps) {
   const initialProject = initialRoute.projectKey
     ? PROJECTS.find((project) => project.key === initialRoute.projectKey) ?? null
@@ -67,6 +78,9 @@ export function App({ initialRoute = { lang: 'es', projectKey: null } }: AppProp
   const lastProjectKeyRef = useRef<ProjectEntry['key'] | null>(initialProject?.key ?? null);
   const pendingFocusProjectRef = useRef<ProjectEntry['key'] | null>(null);
   const clickLockTimerRef = useRef<number | null>(null);
+  const scrollEndHandlerRef = useRef<(() => void) | null>(null);
+  const sectionPositionsRef = useRef<{ id: SectionId; top: number }[]>([]);
+  const viewportRef = useRef({ height: 0, docHeight: 0 });
   const toastTimerRef = useRef<number | null>(null);
   const copyTimerRef = useRef<number | null>(null);
 
@@ -75,13 +89,23 @@ export function App({ initialRoute = { lang: 'es', projectKey: null } }: AppProp
 
   // Sincroniza <html lang> y metadatos con la ruta activa
   useEffect(() => {
-    document.documentElement.lang = lang;
+    if (document.documentElement.lang !== lang) {
+      document.documentElement.lang = lang;
+    }
     applyPageMeta({ lang, projectKey: selectedProject?.key ?? null });
   }, [lang, selectedProject]);
 
   useEffect(() => {
     selectedProjectRef.current = selectedProject;
   }, [selectedProject]);
+
+  // Reserva el gutter solo cuando las scrollbars ocupan espacio (no en overlay/móvil)
+  useEffect(() => {
+    const root = document.documentElement;
+    if (window.innerWidth - root.clientWidth > 0) {
+      root.classList.add('has-scrollbar-gutter');
+    }
+  }, []);
 
   // Sincroniza el tema visual con el estado de React después de hidratar
   useEffect(() => {
@@ -156,6 +180,21 @@ export function App({ initialRoute = { lang: 'es', projectKey: null } }: AppProp
     });
   }, []);
 
+  // Cachea posiciones de secciones para evitar lecturas de layout en cada frame de scroll
+  const measureSections = useCallback(() => {
+    viewportRef.current = {
+      height: window.innerHeight || document.documentElement.clientHeight,
+      docHeight: document.documentElement.scrollHeight,
+    };
+    const positions: { id: SectionId; top: number }[] = [];
+    for (const id of SECTION_IDS) {
+      const el = document.getElementById(id);
+      if (!el) continue;
+      positions.push({ id, top: getDocumentTop(el) });
+    }
+    sectionPositionsRef.current = positions;
+  }, []);
+
   // Scroll-spy determinístico (se pausa cuando se muestra el detalle de un proyecto)
   const updateActiveFromScroll = useCallback(() => {
     if (clickLockRef.current || selectedProject !== null) return;
@@ -165,9 +204,13 @@ export function App({ initialRoute = { lang: 'es', projectKey: null } }: AppProp
       window.pageYOffset ||
       document.documentElement.scrollTop ||
       0;
-    const winHeight =
-      window.innerHeight || document.documentElement.clientHeight;
-    const docHeight = document.documentElement.scrollHeight;
+
+    if (!sectionPositionsRef.current.length || viewportRef.current.height === 0) {
+      measureSections();
+    }
+    const positions = sectionPositionsRef.current;
+    if (!positions.length) return;
+    const { height: winHeight, docHeight } = viewportRef.current;
 
     if (scrollTop < 100) {
       setActiveSection('sobre-mi');
@@ -181,15 +224,64 @@ export function App({ initialRoute = { lang: 'es', projectKey: null } }: AppProp
 
     const triggerY = winHeight * 0.3;
     let current: SectionId = SECTION_IDS[0];
-    for (const id of SECTION_IDS) {
-      const el = document.getElementById(id);
-      if (!el) continue;
-      if (el.getBoundingClientRect().top <= triggerY) {
-        current = id;
+    for (const item of positions) {
+      if (item.top - scrollTop <= triggerY) {
+        current = item.id;
       }
     }
     setActiveSection(current);
-  }, [selectedProject]);
+  }, [measureSections, selectedProject]);
+
+  // Refresca las métricas cuando cambia el layout (idioma, ruta, fuentes)
+  useEffect(() => {
+    measureSections();
+  }, [lang, selectedProject, measureSections]);
+
+  const prefersReducedMotion = useCallback(() => {
+    try {
+      return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    } catch {
+      return false;
+    }
+  }, []);
+
+  const scrollToSection = useCallback((id: SectionId, smooth: boolean) => {
+    const behavior: ScrollBehavior = smooth ? 'smooth' : 'auto';
+    if (id === 'sobre-mi') {
+      window.scrollTo({ top: 0, behavior });
+      return;
+    }
+    document.getElementById(id)?.scrollIntoView({ block: 'start', behavior });
+  }, []);
+
+  const finishScrollLock = useCallback(() => {
+    if (scrollEndHandlerRef.current) {
+      window.removeEventListener('scrollend', scrollEndHandlerRef.current);
+      scrollEndHandlerRef.current = null;
+    }
+    if (clickLockTimerRef.current !== null) {
+      window.clearTimeout(clickLockTimerRef.current);
+      clickLockTimerRef.current = null;
+    }
+    clickLockRef.current = false;
+    updateActiveFromScroll();
+  }, [updateActiveFromScroll]);
+
+  const lockScrollSpyUntilScrollEnd = useCallback(() => {
+    if (scrollEndHandlerRef.current) {
+      window.removeEventListener('scrollend', scrollEndHandlerRef.current);
+      scrollEndHandlerRef.current = null;
+    }
+    if (clickLockTimerRef.current !== null) {
+      window.clearTimeout(clickLockTimerRef.current);
+      clickLockTimerRef.current = null;
+    }
+    const onScrollEnd = () => finishScrollLock();
+    scrollEndHandlerRef.current = onScrollEnd;
+    window.addEventListener('scrollend', onScrollEnd, { passive: true });
+    // Fallback para navegadores sin evento scrollend.
+    clickLockTimerRef.current = window.setTimeout(finishScrollLock, 900);
+  }, [finishScrollLock]);
 
   const handleOpenProject = useCallback(
     (project: ProjectEntry) => {
@@ -252,21 +344,21 @@ export function App({ initialRoute = { lang: 'es', projectKey: null } }: AppProp
         // Ignorar en entornos restringidos
       }
 
-      if (id === 'sobre-mi') {
-        window.scrollTo({ top: 0 });
+      const smooth = !prefersReducedMotion();
+      scrollToSection(id, smooth);
+      if (smooth) {
+        lockScrollSpyUntilScrollEnd();
       } else {
-        document.getElementById(id)?.scrollIntoView({ block: 'start' });
-      }
-
-      if (clickLockTimerRef.current !== null) {
-        window.clearTimeout(clickLockTimerRef.current);
-      }
-      clickLockTimerRef.current = window.setTimeout(() => {
         clickLockRef.current = false;
-        updateActiveFromScroll();
-      }, 700);
+      }
     },
-    [lang, selectedProject, updateActiveFromScroll]
+    [
+      lang,
+      selectedProject,
+      prefersReducedMotion,
+      scrollToSection,
+      lockScrollSpyUntilScrollEnd,
+    ]
   );
 
   // Sincroniza navegación con los botones atrás/adelante del navegador
@@ -319,39 +411,68 @@ export function App({ initialRoute = { lang: 'es', projectKey: null } }: AppProp
 
   // Listeners de scroll y resize para actualizar la sección activa (scroll-spy)
   useEffect(() => {
-    let ticking = false;
+    let rafId = 0;
     const schedule = () => {
-      if (!ticking) {
-        window.requestAnimationFrame(() => {
-          updateActiveFromScroll();
-          ticking = false;
-        });
-        ticking = true;
-      }
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = 0;
+        updateActiveFromScroll();
+      });
+    };
+
+    const handleResize = () => {
+      measureSections();
+      schedule();
     };
 
     const releaseClickLock = () => {
       clickLockRef.current = false;
     };
 
+    measureSections();
     window.addEventListener('scroll', schedule, { passive: true });
-    window.addEventListener('resize', schedule, { passive: true });
+    window.addEventListener('resize', handleResize, { passive: true });
     window.addEventListener('wheel', releaseClickLock, { passive: true });
     window.addEventListener('touchstart', releaseClickLock, { passive: true });
     window.addEventListener('load', schedule);
+
+    let resizeObserver: ResizeObserver | undefined;
+    if ('ResizeObserver' in window) {
+      resizeObserver = new ResizeObserver(() => {
+        measureSections();
+      });
+      resizeObserver.observe(document.body);
+    }
+
+    let cancelled = false;
+    const remeasure = () => {
+      if (cancelled) return;
+      measureSections();
+      schedule();
+    };
+    if (document.fonts) {
+      document.fonts.ready.then(remeasure).catch(() => {});
+      document.fonts.addEventListener('loadingdone', remeasure);
+    }
 
     if (!window.location.hash) {
       updateActiveFromScroll();
     }
 
     return () => {
+      cancelled = true;
+      if (rafId) window.cancelAnimationFrame(rafId);
+      resizeObserver?.disconnect();
+      if (document.fonts) {
+        document.fonts.removeEventListener('loadingdone', remeasure);
+      }
       window.removeEventListener('scroll', schedule);
-      window.removeEventListener('resize', schedule);
+      window.removeEventListener('resize', handleResize);
       window.removeEventListener('wheel', releaseClickLock);
       window.removeEventListener('touchstart', releaseClickLock);
       window.removeEventListener('load', schedule);
     };
-  }, [updateActiveFromScroll]);
+  }, [measureSections, updateActiveFromScroll]);
 
   // Revelado suave de las secciones inferiores (se re-ejecuta al volver del detalle)
   useEffect(() => {
@@ -435,6 +556,10 @@ export function App({ initialRoute = { lang: 'es', projectKey: null } }: AppProp
     return () => {
       if (clickLockTimerRef.current !== null) {
         window.clearTimeout(clickLockTimerRef.current);
+      }
+      if (scrollEndHandlerRef.current) {
+        window.removeEventListener('scrollend', scrollEndHandlerRef.current);
+        scrollEndHandlerRef.current = null;
       }
       if (toastTimerRef.current !== null) {
         window.clearTimeout(toastTimerRef.current);

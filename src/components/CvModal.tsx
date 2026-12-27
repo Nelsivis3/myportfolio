@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { memo, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import {
   EDUCATION,
@@ -15,7 +15,7 @@ interface CvModalProps {
   onClose: () => void;
 }
 
-export function CvModal({ isOpen, lang, onClose }: CvModalProps) {
+export const CvModal = memo(function CvModal({ isOpen, lang, onClose }: CvModalProps) {
   const dialogRef = useRef<HTMLDivElement | null>(null);
   const previouslyFocusedRef = useRef<HTMLElement | null>(null);
 
@@ -229,4 +229,4 @@ export function CvModal({ isOpen, lang, onClose }: CvModalProps) {
     </div>,
     document.body
   );
-}
+});
