@@ -125,6 +125,8 @@ export function getPageMeta(route: PageRoute): PageMeta {
       'SQL',
       'PostgreSQL',
       'React',
+      'Angular',
+      'Vite',
       'REST APIs',
       'RBAC',
       'Docker',

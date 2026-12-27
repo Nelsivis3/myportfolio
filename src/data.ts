@@ -14,6 +14,8 @@ export type TechIconId =
   | 'css'
   | 'javascript'
   | 'react'
+  | 'angular'
+  | 'vite'
   | 'rest'
   | 'security'
   | 'testing'
@@ -159,7 +161,7 @@ export const UI_COPY: Record<
     themeToDarkAria: 'Activar modo oscuro',
     themeToLightAria: 'Activar modo claro',
     aboutP1:
-      'Soy Nelson, desarrollador Fullstack Junior con foco en backend. Desarrollo aplicaciones web de principio a fin: modelado de datos, APIs REST con Django, interfaces en React y despliegue con Docker.',
+      'Soy Nelson, desarrollador Fullstack Junior con foco en backend. Desarrollo aplicaciones web de principio a fin: modelado de datos, APIs REST con Django, interfaces en React y Angular con Vite, y despliegue con Docker.',
     aboutP2:
       'Me importa la seguridad y la integridad de los datos: permisos, concurrencia y pruebas automatizadas. También automatizo tareas repetitivas para simplificar el desarrollo y el mantenimiento.',
     ctaProjects: 'Ver proyectos',
@@ -215,7 +217,7 @@ export const UI_COPY: Record<
     themeToDarkAria: 'Switch to dark mode',
     themeToLightAria: 'Switch to light mode',
     aboutP1:
-      'I am Nelson, a Junior Full Stack Developer focused on backend engineering. I build web applications end-to-end: data modeling, REST APIs with Django, React interfaces, and Docker deployments.',
+      'I am Nelson, a Junior Full Stack Developer focused on backend engineering. I build web applications end-to-end: data modeling, REST APIs with Django, React and Angular interfaces with Vite, and Docker deployments.',
     aboutP2:
       'I care about data security and integrity: permissions, concurrency, and automated tests. I also automate repetitive tasks to simplify development and maintenance.',
     ctaProjects: 'View projects',
@@ -286,6 +288,8 @@ export const STACK_GROUPS: StackGroup[] = [
       { name: 'CSS', icon: 'css' },
       { name: 'JavaScript', icon: 'javascript' },
       { name: 'React', icon: 'react' },
+      { name: 'Angular', icon: 'angular' },
+      { name: 'Vite', icon: 'vite' },
     ],
   },
   {
