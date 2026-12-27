@@ -14,7 +14,6 @@ export type TechIconId =
   | 'css'
   | 'javascript'
   | 'react'
-  | 'nextjs'
   | 'rest'
   | 'security'
   | 'testing'
@@ -24,8 +23,7 @@ export type TechIconId =
   | 'docker'
   | 'actions'
   | 'pytest'
-  | 'playwright'
-  | 'nginx';
+  | 'playwright';
 
 export interface StackItem {
   name: string;
@@ -161,7 +159,7 @@ export const UI_COPY: Record<
     themeToDarkAria: 'Activar modo oscuro',
     themeToLightAria: 'Activar modo claro',
     aboutP1:
-      'Soy Nelson, desarrollador Fullstack Junior con foco en backend. Desarrollo aplicaciones web de principio a fin: modelado de datos, APIs REST con Django, interfaces en React/Next.js y despliegue con Docker.',
+      'Soy Nelson, desarrollador Fullstack Junior con foco en backend. Desarrollo aplicaciones web de principio a fin: modelado de datos, APIs REST con Django, interfaces en React y despliegue con Docker.',
     aboutP2:
       'Me importa la seguridad y la integridad de los datos: permisos, concurrencia y pruebas automatizadas. También automatizo tareas repetitivas para simplificar el desarrollo y el mantenimiento.',
     ctaProjects: 'Ver proyectos',
@@ -217,7 +215,7 @@ export const UI_COPY: Record<
     themeToDarkAria: 'Switch to dark mode',
     themeToLightAria: 'Switch to light mode',
     aboutP1:
-      'I am Nelson, a Junior Full Stack Developer focused on backend engineering. I build web applications end-to-end: data modeling, REST APIs with Django, React/Next.js interfaces, and Docker deployments.',
+      'I am Nelson, a Junior Full Stack Developer focused on backend engineering. I build web applications end-to-end: data modeling, REST APIs with Django, React interfaces, and Docker deployments.',
     aboutP2:
       'I care about data security and integrity: permissions, concurrency, and automated tests. I also automate repetitive tasks to simplify development and maintenance.',
     ctaProjects: 'View projects',
@@ -288,7 +286,6 @@ export const STACK_GROUPS: StackGroup[] = [
       { name: 'CSS', icon: 'css' },
       { name: 'JavaScript', icon: 'javascript' },
       { name: 'React', icon: 'react' },
-      { name: 'Next.js', icon: 'nextjs' },
     ],
   },
   {
@@ -311,7 +308,6 @@ export const STACK_GROUPS: StackGroup[] = [
       { name: 'Linux', icon: 'linux' },
       { name: 'Docker', icon: 'docker' },
       { name: 'Docker Compose', icon: 'docker' },
-      { name: 'Nginx', icon: 'nginx' },
       { name: 'GitHub Actions', icon: 'actions' },
       { name: 'pytest', icon: 'pytest' },
       { name: 'Playwright', icon: 'playwright' },

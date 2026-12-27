@@ -141,14 +141,6 @@ export function TechIcon({ id }: { id: TechIconId }) {
           <ellipse cx="12" cy="12" rx="10" ry="3.8" transform="rotate(120 12 12)" />
         </svg>
       );
-    case 'nextjs':
-      return (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="9.5" />
-          <path d="M8.5 16V8l7.5 10.2" />
-          <path d="M15.5 8v4.8" />
-        </svg>
-      );
     case 'rest':
       return (
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -227,13 +219,6 @@ export function TechIcon({ id }: { id: TechIconId }) {
           <rect x="3" y="4" width="18" height="16" rx="2" />
           <line x1="3" y1="9" x2="21" y2="9" />
           <path d="m9 14.5 2 2 4-4" />
-        </svg>
-      );
-    case 'nginx':
-      return (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2" />
-          <path d="M9 16V8l6 8V8" />
         </svg>
       );
   }
