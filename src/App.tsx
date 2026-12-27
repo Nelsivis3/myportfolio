@@ -31,7 +31,7 @@ import {
 
 const SECTION_IDS: SectionId[] = [
   'sobre-mi',
-  'proyectos',
+  ...(PROJECTS.length > 0 ? (['proyectos'] as SectionId[]) : []),
   'formacion',
   'contacto',
 ];
@@ -71,6 +71,7 @@ export function App({ initialRoute = { lang: 'es', projectKey: null } }: AppProp
   const copyTimerRef = useRef<number | null>(null);
 
   const copy = UI_COPY[lang];
+  const hasProjects = PROJECTS.length > 0;
 
   // Sincroniza <html lang> y metadatos con la ruta activa
   useEffect(() => {
@@ -540,16 +541,18 @@ export function App({ initialRoute = { lang: 'es', projectKey: null } }: AppProp
                 </div>
 
                 <div className="about-actions">
-                  <a
-                    href="#proyectos"
-                    className="underline-cta underline-cta-primary"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      handleNavigate('proyectos');
-                    }}
-                  >
-                    {copy.ctaProjects}
-                  </a>
+                  {hasProjects && (
+                    <a
+                      href="#proyectos"
+                      className="underline-cta underline-cta-primary"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        handleNavigate('proyectos');
+                      }}
+                    >
+                      {copy.ctaProjects}
+                    </a>
+                  )}
                   <a
                     href={PROFILE.cvUrl[lang]}
                     download
@@ -593,6 +596,7 @@ export function App({ initialRoute = { lang: 'es', projectKey: null } }: AppProp
           {/* ========================================
               SECCIÓN 2: PROYECTOS (#proyectos)
           ========================================= */}
+          {hasProjects && (
           <section id="proyectos" className="section-block reveal">
             <div className="projects-header">
               <p className="projects-eyebrow">{copy.projectsEyebrow}</p>
@@ -662,6 +666,7 @@ export function App({ initialRoute = { lang: 'es', projectKey: null } }: AppProp
               })}
             </div>
           </section>
+          )}
 
           {/* ========================================
               SECCIÓN 3: FORMACIÓN (#formacion)
@@ -669,7 +674,7 @@ export function App({ initialRoute = { lang: 'es', projectKey: null } }: AppProp
           <section id="formacion" className="section-block reveal">
             <div className="section-header">
               <h2 className="section-title">{copy.eduTitle}</h2>
-              <span className="section-number">03</span>
+              <span className="section-number">{hasProjects ? '03' : '02'}</span>
             </div>
 
             <div className="edu-list">
@@ -706,7 +711,7 @@ export function App({ initialRoute = { lang: 'es', projectKey: null } }: AppProp
           <section id="contacto" className="section-block reveal">
             <div className="section-header">
               <h2 className="section-title">{copy.contactTitle}</h2>
-              <span className="section-number">04</span>
+              <span className="section-number">{hasProjects ? '04' : '03'}</span>
             </div>
 
             <div className="contact-email-card">

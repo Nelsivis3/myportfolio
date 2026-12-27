@@ -1,7 +1,7 @@
 export type Lang = 'es' | 'en';
 export type Theme = 'light' | 'dark';
 export type SectionId = 'sobre-mi' | 'proyectos' | 'formacion' | 'contacto';
-export type ProjectKey = 'whodesk' | 'ragnar';
+export type ProjectKey = string;
 
 export type TechIconId =
   | 'python'
@@ -79,8 +79,8 @@ export const PROFILE = {
   email: 'nelsonsivisstum3@gmail.com',
   phone: '+54 11 7062-5896',
   location: 'Formosa, Argentina',
-  githubUrl: 'https://github.com/nelsonvis3',
-  githubHandle: 'github.com/nelsonvis3',
+  githubUrl: 'https://github.com/Nelsivis3',
+  githubHandle: 'github.com/Nelsivis3',
   linkedinUrl: 'https://linkedin.com/in/nelsonsivisstum1',
   linkedinHandle: 'linkedin.com/in/nelsonsivisstum1',
   site: 'nelsonsivisstum.vercel.app',
@@ -319,161 +319,7 @@ export const STACK_GROUPS: StackGroup[] = [
   },
 ];
 
-export const PROJECTS: ProjectEntry[] = [
-  {
-    key: 'whodesk',
-    slug: 'whodesk',
-    img: '/img/whodesk-960.webp',
-    imgSmall: '/img/whodesk-480.webp',
-    fallback: '/img/fallback.svg',
-    techs: [
-      { name: 'Python', icon: 'python' },
-      { name: 'Django', icon: 'django' },
-      { name: 'Django REST Framework', icon: 'drf' },
-      { name: 'PostgreSQL', icon: 'postgresql' },
-      { name: 'Docker', icon: 'docker' },
-      { name: 'GitHub Actions', icon: 'actions' },
-      { name: 'pytest', icon: 'pytest' },
-      { name: 'HTML', icon: 'html' },
-      { name: 'CSS', icon: 'css' },
-      { name: 'JavaScript', icon: 'javascript' },
-    ],
-    demo: 'https://helpdesk-ea50.onrender.com',
-    repo: 'https://github.com/nelsonvis3/Whodesk',
-    copy: {
-      es: {
-        cat: 'Proyecto personal · Help desk',
-        title: 'Whodesk',
-        subtitle: 'Sistema de tickets de soporte con asistente de IA',
-        cardSummary:
-          'Plataforma de soporte estilo Freshdesk con feed público de tickets, comunidad, consultas frecuentes y un asistente que responde con fuentes. Un único servicio Django sirve la API y el frontend.',
-        period: 'Nov 2026',
-        overview:
-          'Plataforma de soporte estilo Freshdesk con feed público de tickets, comunidad, consultas frecuentes y un asistente que responde con fuentes. Un único servicio Django sirve la API y el frontend.',
-        problem:
-          'Las consultas de soporte llegan dispersas y se pierde quién las atiende, en qué estado están y qué se respondió. Además, la comunidad no tenía un espacio público para explorar casos y ayudar.',
-        solution:
-          'API REST en Django con tres roles (cliente, agente y administrador), máquina de estados, notas privadas e historial inmutable de cada cambio. Cualquier visitante explora tickets públicos y consultas frecuentes; al iniciar sesión puede abrir tickets, responder en la comunidad, seguir usuarios y organizar grupos. Un asistente busca en las consultas frecuentes y responde con fuentes, o se abstiene si no tiene información.',
-        technicalDetails: [
-          'Tres roles con permisos por objeto, máquina de estados y notas privadas; cada cambio y su auditoría se guardan juntos.',
-          'Un servicio Django con reglas atómicas, SQLite efímero en la demo gratuita de Render y PostgreSQL opcional, más frontend HTML/CSS/ES modules.',
-          'El asistente responde con fuentes a clientes y sugiere respuestas a agentes. Solo consulta consultas frecuentes públicas y notas de resolución; el código arma las fuentes y el LLM por API es opcional.',
-          'Sesión con CSRF para el frontend y JWT para clientes externos. BM25 evita descargar modelos, pero no entiende paráfrasis.',
-          'El umbral de abstención se calibró tras un criterio inicial con 64 % de falsas abstenciones.',
-        ],
-        cvBullets: [
-          'API REST con roles (cliente, agente y administrador), permisos por objeto y máquina de estados con historial de auditoría de cada cambio.',
-          'Asistente de IA que responde con fuentes y se abstiene cuando no tiene información, con búsqueda propia y un LLM por API opcional.',
-          'Tests con pytest, CI en GitHub Actions y despliegue con Docker en un único servicio.',
-        ],
-        status:
-          'Demo pública en Render; pruebas con pytest y CI en GitHub Actions. En una evaluación propia de 30 preguntas (22 con respuesta y 8 sin respuesta), la búsqueda acertó en el primer resultado en el 95 % de las preguntas con respuesta.',
-      },
-      en: {
-        cat: 'Personal project · Help desk',
-        title: 'Whodesk',
-        subtitle: 'Support ticketing system with an AI assistant',
-        cardSummary:
-          'A Freshdesk-style support platform with a public ticket feed, community, FAQs, and a source-citing assistant. A single Django service serves both the API and the frontend.',
-        period: 'Nov 2026',
-        overview:
-          'A Freshdesk-style support platform with a public ticket feed, community, FAQs, and a source-citing assistant. A single Django service serves both the API and the frontend.',
-        problem:
-          'Support inquiries arrive scattered, making it easy to lose track of ownership, ticket status, and previous replies. The community also lacked a public space to browse cases and help.',
-        solution:
-          'Django REST API with three roles (customer, agent, admin), a state machine, private notes, and an immutable audit log for every change. Any visitor can browse public tickets and FAQs; signing in unlocks opening tickets, replying in the community, following users, and organizing groups. An assistant searches the FAQs and cites its sources, or abstains when it lacks information.',
-        technicalDetails: [
-          'Three roles with object-level permissions, a state machine, and private notes; every change and its audit record are saved together.',
-          'Single Django service with atomic rules, ephemeral SQLite on the free Render demo and optional PostgreSQL, plus an HTML/CSS/ES modules frontend.',
-          'The assistant answers customers with sources and suggests drafts to agents. It only queries public FAQs and resolution notes; the backend builds the citations and an LLM API is optional.',
-          'CSRF session auth for the frontend and JWT for external clients. BM25 avoids downloading models, though it does not handle paraphrasing.',
-          'The abstention threshold was calibrated after an initial heuristic produced 64% false abstentions.',
-        ],
-        cvBullets: [
-          'Built a REST API with roles (customer, agent, admin), object-level permissions, and a state machine with an audit log of every change.',
-          'Implemented an AI assistant that answers with sources and declines when it lacks information, using built-in search and an optional LLM API.',
-          'Wrote tests with pytest, set up CI/CD with GitHub Actions, and deployed the app with Docker as a single service.',
-        ],
-        status:
-          'Public demo on Render; tested with pytest and CI via GitHub Actions. In an internal evaluation of 30 questions (22 answerable, 8 unanswerable), search ranked the right result first in 95% of answerable questions.',
-      },
-    },
-  },
-  {
-    key: 'ragnar',
-    slug: 'ragnar-suplementos',
-    img: '/img/ragnar-960.webp',
-    imgSmall: '/img/ragnar-480.webp',
-    fallback: '/img/fallback.svg',
-    techs: [
-      { name: 'Next.js', icon: 'nextjs' },
-      { name: 'Django REST Framework', icon: 'drf' },
-      { name: 'PostgreSQL', icon: 'postgresql' },
-      { name: 'Docker Compose', icon: 'docker' },
-      { name: 'Nginx', icon: 'nginx' },
-      { name: 'Ubuntu Server', icon: 'linux' },
-    ],
-    repo: 'https://github.com/nelsonvis3/ragnarsuplementosfsa',
-    copy: {
-      es: {
-        cat: 'Cliente · E-commerce',
-        title: 'Ragnar Suplementos',
-        subtitle: 'Tienda online con catálogo, combos y panel de administración',
-        cardSummary:
-          'Desarrollé una tienda online con catálogo, combos, carrito, pedidos y un panel para gestionar productos, imágenes, precios y stock.',
-        period: 'Ago 2026 – Sep 2026',
-        overview:
-          'Tienda online con catálogo, combos, carrito, pedidos y un panel para gestionar productos, imágenes, precios y stock.',
-        problem:
-          'La gestión del catálogo, los combos, el stock y los pedidos necesitaba centralizarse para evitar sobreventas y pedidos duplicados en el canal online.',
-        solution:
-          'Frontend en Next.js integrado con una API REST desarrollada en Django REST Framework, con panel de administración unificado y checkout por WhatsApp y transferencia bancaria.',
-        technicalDetails: [
-          'Frontend en Next.js integrado con API REST desarrollada en Django REST Framework.',
-          'Bloqueo de stock para evitar sobreventas de productos y combos.',
-          'Controles de idempotencia para evitar pedidos duplicados.',
-          'Panel de administración para gestionar productos, imágenes, precios y stock.',
-          'Checkout por WhatsApp y transferencia bancaria.',
-        ],
-        cvBullets: [
-          'Desarrollé la tienda y el panel de administración de catálogo, combos, stock y pedidos con Next.js y una API en Django REST Framework.',
-          'Implementé bloqueo de stock para evitar sobreventas de productos y combos, y controles para que una solicitud repetida no duplique el pedido.',
-          'Implementé el checkout por WhatsApp y transferencia bancaria. Preparé una demo con Docker Compose y Nginx en Ubuntu Server.',
-        ],
-        status:
-          'Pre-lanzamiento. Entorno demo desplegado con Docker Compose y Nginx en Ubuntu Server.',
-      },
-      en: {
-        cat: 'Client · E-commerce',
-        title: 'Ragnar Suplementos',
-        subtitle: 'Online store with catalog, bundles, and admin panel',
-        cardSummary:
-          'Built an online store with catalog, bundles, cart, orders, and an admin panel to manage products, images, pricing, and stock.',
-        period: 'Aug 2026 – Sep 2026',
-        overview:
-          'Online storefront with catalog, bundles, cart, orders, and an admin panel to manage products, images, pricing, and stock.',
-        problem:
-          'Catalog, bundles, inventory, and orders needed to be centralized to prevent overselling and duplicate orders online.',
-        solution:
-          'Next.js frontend integrated with a Django REST Framework API, paired with an admin dashboard and checkout via WhatsApp and bank transfer.',
-        technicalDetails: [
-          'Next.js frontend integrated with a REST API built in Django REST Framework.',
-          'Stock locking to prevent overselling individual products and bundles.',
-          'Idempotency safeguards to prevent duplicate orders.',
-          'Admin panel to manage products, images, pricing, and inventory.',
-          'Checkout via WhatsApp and bank transfer.',
-        ],
-        cvBullets: [
-          'Built the storefront and the admin panel for catalog, bundles, stock, and orders with Next.js and a Django REST Framework API.',
-          'Implemented stock locking to prevent overselling of products and bundles, plus safeguards so repeated requests do not create duplicate orders.',
-          'Implemented checkout via WhatsApp and bank transfer. Prepared a demo with Docker Compose and Nginx on Ubuntu Server.',
-        ],
-        status:
-          'Pre-launch. Demo environment deployed with Docker Compose and Nginx on Ubuntu Server.',
-      },
-    },
-  },
-];
+export const PROJECTS: ProjectEntry[] = [];
 
 export const EDUCATION: EducationItem[] = [
   {

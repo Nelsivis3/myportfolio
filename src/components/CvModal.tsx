@@ -180,27 +180,29 @@ export function CvModal({ isOpen, lang, onClose }: CvModalProps) {
             ))}
           </div>
 
-          <div>
-            <h4 className="cv-section-title">{ui.cvSecProjects}</h4>
-            {PROJECTS.map((project) => {
-              const copy = project.copy[lang];
-              return (
-                <div key={project.key} className="cv-project">
-                  <p className="cv-row-between">
-                    <span className="cv-row-title">
-                      {copy.title} — {copy.subtitle}
-                    </span>
-                    <span className="cv-row-date">{copy.period}</span>
-                  </p>
-                  <ul className="cv-bullets">
-                    {copy.cvBullets.map((bullet, idx) => (
-                      <li key={idx}>{bullet}</li>
-                    ))}
-                  </ul>
-                </div>
-              );
-            })}
-          </div>
+          {PROJECTS.length > 0 && (
+            <div>
+              <h4 className="cv-section-title">{ui.cvSecProjects}</h4>
+              {PROJECTS.map((project) => {
+                const copy = project.copy[lang];
+                return (
+                  <div key={project.key} className="cv-project">
+                    <p className="cv-row-between">
+                      <span className="cv-row-title">
+                        {copy.title} — {copy.subtitle}
+                      </span>
+                      <span className="cv-row-date">{copy.period}</span>
+                    </p>
+                    <ul className="cv-bullets">
+                      {copy.cvBullets.map((bullet, idx) => (
+                        <li key={idx}>{bullet}</li>
+                      ))}
+                    </ul>
+                  </div>
+                );
+              })}
+            </div>
+          )}
 
           <div>
             <h4 className="cv-section-title">{ui.cvSecEdu}</h4>

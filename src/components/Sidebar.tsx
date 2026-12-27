@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import {
   NAV_ITEMS,
   PROFILE,
+  PROJECTS,
   UI_COPY,
   type Lang,
   type SectionId,
@@ -43,6 +44,9 @@ export function Sidebar({
 }: SidebarProps) {
   const [clock, setClock] = useState<string>('');
   const copy = UI_COPY[lang];
+  const navItems = PROJECTS.length > 0
+    ? NAV_ITEMS
+    : NAV_ITEMS.filter((item) => item.id !== 'proyectos');
   const themeLabel = theme === 'light' ? copy.themeToDark : copy.themeToLight;
   const themeAria = theme === 'light' ? copy.themeToDarkAria : copy.themeToLightAria;
 
@@ -97,7 +101,7 @@ export function Sidebar({
           {renderUtilityControls()}
         </div>
         <nav className="mobile-nav" aria-label={copy.navAria}>
-          {NAV_ITEMS.map((item) => {
+          {navItems.map((item) => {
             const active = activeSection === item.id;
             return (
               <a
@@ -134,7 +138,7 @@ export function Sidebar({
           </a>
 
           <nav className="desktop-nav" aria-label={copy.navAria}>
-            {NAV_ITEMS.map((item) => {
+            {navItems.map((item) => {
               const active = activeSection === item.id;
               return (
                 <a
