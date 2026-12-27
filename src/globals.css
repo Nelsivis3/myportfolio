@@ -164,7 +164,6 @@ html {
   color: var(--text-primary);
   font-family: var(--font-sans);
   overflow-x: hidden;
-  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   cursor: default;
@@ -181,7 +180,6 @@ body {
   color: var(--text-primary);
   font-family: var(--font-sans);
   overflow-x: hidden;
-  overflow-x: clip;
   cursor: default;
   transition: background-color 180ms ease, color 180ms ease;
 }
@@ -278,7 +276,6 @@ img {
   pointer-events: none;
   z-index: 35;
   opacity: 0;
-  contain: strict;
   will-change: transform, opacity;
   transform: translate3d(-9999px, -9999px, 0);
   background: radial-gradient(
