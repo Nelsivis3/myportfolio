@@ -161,9 +161,9 @@ export const UI_COPY: Record<
     themeToDarkAria: 'Activar modo oscuro',
     themeToLightAria: 'Activar modo claro',
     aboutP1:
-      'Soy Nelson, desarrollador Fullstack Junior con foco en backend. Desarrollo aplicaciones web de principio a fin: modelado de datos, APIs REST con Django, interfaces en React y Angular con Vite, y despliegue con Docker.',
+      'Soy Nelson, desarrollador full stack junior con foco en backend. Armo aplicaciones web desde el modelado de datos y la API hasta la interfaz.',
     aboutP2:
-      'Me importa la seguridad y la integridad de los datos: permisos, concurrencia y pruebas automatizadas. También automatizo tareas repetitivas para simplificar el desarrollo y el mantenimiento.',
+      'Me gusta entender bien cada problema y dejar pruebas en las partes importantes para poder cambiar cosas sin romper el resto.',
     ctaProjects: 'Ver proyectos',
     ctaCv: 'Descargar CV',
     ctaCvPreview: 'Vista previa',
@@ -199,10 +199,10 @@ export const UI_COPY: Record<
     cvDownloadPdf: 'Descargar PDF',
     cvBrosta:
       'Brosta S.R.L. (Abr – Ago 2025): Limpieza y mantenimiento. Capacitación de personal nuevo e informes escritos de tareas y fallas del sector asignado.',
-    cvRole: 'Desarrollador Junior',
+    cvRole: 'Desarrollador Full Stack Junior',
     cvSecProfile: 'Perfil profesional',
     cvProfile:
-      'Desarrollador full stack junior con foco en backend. Me interesa la seguridad de los datos y encontrar soluciones simples a problemas complejos. Me gusta trabajar en la lógica que el usuario no ve, pero de la que depende que una aplicación funcione correctamente.',
+      'Desarrollador full stack junior con foco en backend. Armo aplicaciones web desde el modelado de datos y la API hasta la interfaz. Me gusta entender bien cada problema y dejar pruebas en las partes importantes para poder cambiar cosas sin romper el resto.',
     cvSecSkills: 'Habilidades técnicas',
     cvSecProjects: 'Proyectos destacados',
     cvSecEdu: 'Formación y certificaciones',
@@ -217,9 +217,9 @@ export const UI_COPY: Record<
     themeToDarkAria: 'Switch to dark mode',
     themeToLightAria: 'Switch to light mode',
     aboutP1:
-      'I am Nelson, a Junior Full Stack Developer focused on backend engineering. I build web applications end-to-end: data modeling, REST APIs with Django, React and Angular interfaces with Vite, and Docker deployments.',
+      "I'm Nelson, a junior full stack developer focused on backend. I build web applications from data modeling and the API through to the interface.",
     aboutP2:
-      'I care about data security and integrity: permissions, concurrency, and automated tests. I also automate repetitive tasks to simplify development and maintenance.',
+      'I like to understand each problem well and write tests for the important parts so I can change things without breaking the rest.',
     ctaProjects: 'View projects',
     ctaCv: 'Download CV',
     ctaCvPreview: 'Preview',
@@ -255,10 +255,10 @@ export const UI_COPY: Record<
     cvDownloadPdf: 'Download PDF',
     cvBrosta:
       'Brosta S.R.L. (Apr – Aug 2025): Cleaning and maintenance. Trained new staff and wrote task and issue reports for the assigned area.',
-    cvRole: 'Junior Full Stack Developer (Python / Django)',
+    cvRole: 'Junior Full Stack Developer',
     cvSecProfile: 'Professional summary',
     cvProfile:
-      'Junior full stack developer focused on backend. I care about data security and about finding simple solutions to complex problems. I enjoy working on the logic users never see, but that every application depends on to work correctly.',
+      'Junior full stack developer focused on backend. I build web applications from data modeling and the API through to the interface. I like to understand each problem well and write tests for the important parts so I can change things without breaking the rest.',
     cvSecSkills: 'Technical skills',
     cvSecProjects: 'Featured projects',
     cvSecEdu: 'Education & certifications',
