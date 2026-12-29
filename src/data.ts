@@ -472,7 +472,7 @@ export const PROJECTS: ProjectEntry[] = [
 export const EDUCATION: EducationItem[] = [
   {
     id: 'utn',
-    date: { es: '2026 — ACT.', en: '2026 — PRESENT' },
+    date: { es: 'DIC 2026', en: 'DEC 2026' },
     title: {
       es: 'Tecnicatura Universitaria en Programación',
       en: 'Higher Technician in Software Development',
@@ -496,14 +496,14 @@ export const EDUCATION: EducationItem[] = [
   },
   {
     id: 'hs',
-    date: { es: '2023', en: '2023' },
+    date: { es: 'MAR 2016 – DIC 2023', en: 'MAR 2016 – DEC 2023' },
     title: {
       es: 'Bachiller en Ciencias Naturales',
       en: 'High School Diploma, Natural Sciences',
     },
     sub: {
-      es: 'E.P.E.P. N.º 179, Formosa',
-      en: 'E.P.E.P. N.º 179, Formosa',
+      es: 'E.P.E.P. N.º 179, Formosa · Finalizado',
+      en: 'E.P.E.P. N.º 179, Formosa · Completed',
     },
   },
 ];
