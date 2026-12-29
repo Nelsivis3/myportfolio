@@ -319,7 +319,85 @@ export const STACK_GROUPS: StackGroup[] = [
   },
 ];
 
-export const PROJECTS: ProjectEntry[] = [];
+export const PROJECTS: ProjectEntry[] = [
+  {
+    key: 'calflow',
+    slug: 'calflow',
+    img: '/img/calflow-960.webp',
+    imgSmall: '/img/calflow-480.webp',
+    fallback: '/img/fallback.svg',
+    techs: [
+      { name: 'Python', icon: 'python' },
+      { name: 'Django', icon: 'django' },
+      { name: 'Django REST Framework', icon: 'drf' },
+      { name: 'PostgreSQL', icon: 'postgresql' },
+      { name: 'React', icon: 'react' },
+      { name: 'Vite', icon: 'vite' },
+      { name: 'Docker', icon: 'docker' },
+      { name: 'GitHub Actions', icon: 'actions' },
+      { name: 'pytest', icon: 'pytest' },
+      { name: 'Playwright', icon: 'playwright' },
+    ],
+    repo: 'https://github.com/Nelsivis3/calflow',
+    demo: 'https://calflow-umzo.onrender.com',
+    copy: {
+      es: {
+        cat: 'Proyecto personal · Reservas y agenda',
+        title: 'Calflow',
+        subtitle: 'Agenda y reservas online para profesionales y equipos',
+        cardSummary:
+          'Una app para que profesionales publiquen sus servicios y horarios, y sus clientes reserven turnos sin pisarse. Tiene agenda para el equipo, roles, integraciones con calendarios y videollamadas, y una demo para probarla sin crear cuenta.',
+        period: 'Dic 2026',
+        overview:
+          'App de reservas y agenda para profesionales y equipos. El cliente elige un servicio y un horario libre; el profesional maneja sus servicios, disponibilidad, bloqueos y citas desde un solo lugar.',
+        problem:
+          'Cuando varias personas comparten una agenda, es fácil que se crucen turnos o que los horarios queden desactualizados.',
+        solution:
+          'Hice una agenda online con horarios calculados en el servidor y reservas que no se superponen. Los profesionales configuran servicios, disponibilidad y bloqueos; los clientes reservan solos, y hay integraciones con Google Calendar, Outlook y Zoom (simuladas en la demo).',
+        technicalDetails: [
+          'Django 5.2 + DRF + PostgreSQL 16. Las reservas usan select_for_update() y una restricción de exclusión para evitar turnos superpuestos.',
+          'JWT en cookies HttpOnly, roles admin/staff/client y aprobación de profesionales desde Django Admin.',
+          'React 19 + TypeScript + Vite. Integraciones OAuth con Google Calendar/Meet, Outlook/Teams y Zoom (tokens cifrados con Fernet; simuladas en modo demo).',
+          'Docker con Gunicorn y WhiteNoise, tests con pytest y Playwright, CI en GitHub Actions y deploy en Render Free + Neon Free.',
+        ],
+        cvBullets: [
+          'Hice una app de reservas y agenda con Django, PostgreSQL y React, con roles de cliente, profesional y administrador.',
+          'Evité turnos superpuestos con select_for_update() y una restricción de exclusión de PostgreSQL, y sumé integraciones OAuth con Google Calendar/Meet, Outlook/Teams y Zoom.',
+          'Agregué modo demo, tests con pytest y Playwright, CI con GitHub Actions y deploy con Docker en Render Free + Neon Free.',
+        ],
+        status:
+          'Demo online en Render Free + Neon Free con datos de ejemplo y acceso en un clic (puede tardar hasta 1 minuto si estaba dormida).',
+      },
+      en: {
+        cat: 'Personal project · Booking & scheduling',
+        title: 'Calflow',
+        subtitle: 'Online booking and scheduling for professionals and teams',
+        cardSummary:
+          'An app where professionals publish their services and availability, and clients book appointments without overlapping. It has a team calendar, roles, calendar and video-call integrations, and a demo you can try without signing up.',
+        period: 'Dec 2026',
+        overview:
+          'Booking and scheduling app for professionals and teams. Clients pick a service and an open time; professionals manage their services, availability, blocked slots, and appointments in one place.',
+        problem:
+          'When several people share a calendar, appointments easily overlap or availability goes out of date.',
+        solution:
+          'I built an online calendar with server-calculated time slots and bookings that cannot overlap. Professionals set up services, availability, and blocked slots; clients book on their own, and there are integrations with Google Calendar, Outlook, and Zoom (simulated in the demo).',
+        technicalDetails: [
+          'Django 5.2 + DRF + PostgreSQL 16. Bookings use select_for_update() and an exclusion constraint to prevent overlapping appointments.',
+          'JWT in HttpOnly cookies, admin/staff/client roles, and professional approval from Django Admin.',
+          'React 19 + TypeScript + Vite. OAuth integrations with Google Calendar/Meet, Outlook/Teams, and Zoom (Fernet-encrypted tokens; simulated in demo mode).',
+          'Docker with Gunicorn and WhiteNoise, pytest and Playwright tests, GitHub Actions CI, and deployment on Render Free + Neon Free.',
+        ],
+        cvBullets: [
+          'Built a booking and scheduling app with Django, PostgreSQL, and React, with client, professional, and admin roles.',
+          'Prevented overlapping appointments with select_for_update() and a PostgreSQL exclusion constraint, and added OAuth integrations with Google Calendar/Meet, Outlook/Teams, and Zoom.',
+          'Added demo mode, pytest and Playwright tests, GitHub Actions CI, and Docker deployment on Render Free + Neon Free.',
+        ],
+        status:
+          'Demo online on Render Free + Neon Free with sample data and one-click access (may take up to 1 minute if it was asleep).',
+      },
+    },
+  },
+];
 
 export const EDUCATION: EducationItem[] = [
   {

@@ -64,7 +64,7 @@ El build ejecuta:
 1. `tsc --noEmit` (chequeo de tipos).
 2. `vite build` (cliente + assets en `dist/`).
 3. `vite build --ssr src/entry-server.tsx --outDir dist-ssr` (bundle SSR temporal).
-4. `node scripts/prerender.mjs` (genera el HTML de las 6 rutas, `dist/sitemap.xml` y elimina `dist-ssr`).
+4. `node scripts/prerender.mjs` (genera el HTML de todas las rutas, `dist/sitemap.xml` y elimina `dist-ssr`).
 
 ## Despliegue en Vercel
 
