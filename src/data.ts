@@ -161,9 +161,9 @@ export const UI_COPY: Record<
     themeToDarkAria: 'Activar modo oscuro',
     themeToLightAria: 'Activar modo claro',
     aboutP1:
-      'Soy Nelson, desarrollador full stack junior con foco en backend. Armo aplicaciones web desde el modelado de datos y la API hasta la interfaz.',
+      'Soy Nelson, desarrollador full stack junior con foco en backend. Armo aplicaciones web completas: modelo los datos, desarrollo la API y la interfaz.',
     aboutP2:
-      'Me gusta entender bien cada problema y dejar pruebas en las partes importantes para poder cambiar cosas sin romper el resto.',
+      'Entiendo el problema antes de escribir código. Dejo pruebas en las partes importantes para poder cambiar cosas sin romper el resto.',
     ctaProjects: 'Ver proyectos',
     ctaCv: 'Descargar CV',
     ctaCvPreview: 'Vista previa',
@@ -202,7 +202,7 @@ export const UI_COPY: Record<
     cvRole: 'Desarrollador Full Stack Junior',
     cvSecProfile: 'Perfil profesional',
     cvProfile:
-      'Desarrollador full stack junior con foco en backend. Armo aplicaciones web desde el modelado de datos y la API hasta la interfaz. Me gusta entender bien cada problema y dejar pruebas en las partes importantes para poder cambiar cosas sin romper el resto.',
+      'Desarrollador full stack junior con foco en backend. Armo aplicaciones web completas: modelo los datos, desarrollo la API y la interfaz. Entiendo el problema antes de escribir código y dejo pruebas en las partes importantes para poder cambiar cosas sin romper el resto.',
     cvSecSkills: 'Habilidades técnicas',
     cvSecProjects: 'Proyectos destacados',
     cvSecEdu: 'Formación y certificaciones',
@@ -217,9 +217,9 @@ export const UI_COPY: Record<
     themeToDarkAria: 'Switch to dark mode',
     themeToLightAria: 'Switch to light mode',
     aboutP1:
-      "I'm Nelson, a junior full stack developer focused on backend. I build web applications from data modeling and the API through to the interface.",
+      "I'm Nelson, a junior full stack developer focused on backend. I build complete web applications: I model the data, build the API, and develop the interface.",
     aboutP2:
-      'I like to understand each problem well and write tests for the important parts so I can change things without breaking the rest.',
+      'I understand the problem before writing code. I write tests for the important parts so I can change things without breaking the rest.',
     ctaProjects: 'View projects',
     ctaCv: 'Download CV',
     ctaCvPreview: 'Preview',
@@ -258,7 +258,7 @@ export const UI_COPY: Record<
     cvRole: 'Junior Full Stack Developer',
     cvSecProfile: 'Professional summary',
     cvProfile:
-      'Junior full stack developer focused on backend. I build web applications from data modeling and the API through to the interface. I like to understand each problem well and write tests for the important parts so I can change things without breaking the rest.',
+      'Junior full stack developer focused on backend. I build complete web applications: I model the data, build the API, and develop the interface. I understand the problem before writing code and write tests for the important parts so I can change things without breaking the rest.',
     cvSecSkills: 'Technical skills',
     cvSecProjects: 'Featured projects',
     cvSecEdu: 'Education & certifications',
