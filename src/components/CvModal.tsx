@@ -159,7 +159,11 @@ export const CvModal = memo(function CvModal({ isOpen, lang, onClose }: CvModalP
                 {PROFILE.linkedinHandle}
               </a>{' '}
               ·{' '}
-              <a href="/" target="_blank" rel="noopener noreferrer">
+              <a
+                href={`https://${PROFILE.site}/`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 {PROFILE.site}
               </a>
             </p>
