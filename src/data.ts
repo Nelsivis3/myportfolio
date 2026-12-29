@@ -83,7 +83,7 @@ export const PROFILE = {
   githubHandle: 'github.com/Nelsivis3',
   linkedinUrl: 'https://linkedin.com/in/nelsonsivisstum1',
   linkedinHandle: 'linkedin.com/in/nelsonsivisstum1',
-  site: 'nelsonsivisstum.vercel.app',
+  site: 'nelsonsivisstum.pages.dev',
   cvUrl: {
     es: '/cv.pdf',
     en: '/cv-en.pdf',

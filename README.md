@@ -2,7 +2,7 @@
 
 Portfolio personal de Nelson Sivisstum, desarrollador full stack junior con foco en backend. Reúne proyectos, stack técnico y formación en español e inglés.
 
-Sitio: [nelsonsivisstum.vercel.app](https://nelsonsivisstum.vercel.app)
+Sitio: [nelsonsivisstum.pages.dev](https://nelsonsivisstum.pages.dev)
 
 ![Captura del portfolio](docs/screenshots/portfolio.webp)
 
@@ -21,4 +21,4 @@ Sitio: [nelsonsivisstum.vercel.app](https://nelsonsivisstum.vercel.app)
 - **Frontend:** React 18, TypeScript y Vite 6.
 - **Estilos:** CSS propio, sin frameworks.
 - **Build:** Vite + render SSR de React + script de prerender.
-- **Deploy y CI:** Vercel y GitHub Actions.
+- **Deploy y CI:** Cloudflare Pages y GitHub Actions.

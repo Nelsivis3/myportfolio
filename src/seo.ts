@@ -1,6 +1,6 @@
 import { PROFILE, PROJECTS, type Lang, type ProjectKey } from './data';
 
-export const SITE_URL = 'https://nelsonsivisstum.vercel.app';
+export const SITE_URL = 'https://nelsonsivisstum.pages.dev';
 
 export interface PageRoute {
   lang: Lang;
