@@ -72,6 +72,14 @@ export interface EducationItem {
   sub: Record<Lang, string>;
 }
 
+export interface CvExperienceItem {
+  id: string;
+  title: Record<Lang, string>;
+  date: Record<Lang, string>;
+  description?: Record<Lang, string>;
+  bullets?: Record<Lang, string[]>;
+}
+
 export const PROFILE = {
   nameLines: ['NELSON', 'SIVISSTUM.'] as const,
   inlineName: 'NELSON SIVISSTUM.',
@@ -142,7 +150,6 @@ export const UI_COPY: Record<
     cvModalTitle: string;
     cvPrint: string;
     cvDownloadPdf: string;
-    cvBrosta: string;
     cvRole: string;
     cvSecProfile: string;
     cvProfile: string;
@@ -197,8 +204,6 @@ export const UI_COPY: Record<
     cvModalTitle: 'Vista previa del CV',
     cvPrint: 'Imprimir / Guardar PDF',
     cvDownloadPdf: 'Descargar PDF',
-    cvBrosta:
-      'Brosta S.R.L. (Abr – Ago 2025): Limpieza y mantenimiento. Capacitación de personal nuevo e informes escritos de tareas y fallas del sector asignado.',
     cvRole: 'Desarrollador Full Stack Junior',
     cvSecProfile: 'Perfil profesional',
     cvProfile:
@@ -206,7 +211,7 @@ export const UI_COPY: Record<
     cvSecSkills: 'Habilidades técnicas',
     cvSecProjects: 'Proyectos destacados',
     cvSecEdu: 'Formación y certificaciones',
-    cvSecOther: 'Otra experiencia e idiomas',
+    cvSecOther: 'Experiencia e idiomas',
   },
   en: {
     skipLink: 'Skip to content',
@@ -253,8 +258,6 @@ export const UI_COPY: Record<
     cvModalTitle: 'CV Preview',
     cvPrint: 'Print / Save PDF',
     cvDownloadPdf: 'Download PDF',
-    cvBrosta:
-      'Brosta S.R.L. (Apr – Aug 2025): Cleaning and maintenance. Trained new staff and wrote task and issue reports for the assigned area.',
     cvRole: 'Junior Full Stack Developer',
     cvSecProfile: 'Professional summary',
     cvProfile:
@@ -262,7 +265,7 @@ export const UI_COPY: Record<
     cvSecSkills: 'Technical skills',
     cvSecProjects: 'Featured projects',
     cvSecEdu: 'Education & certifications',
-    cvSecOther: 'Other experience & languages',
+    cvSecOther: 'Experience & languages',
   },
 };
 
@@ -434,6 +437,39 @@ export const EDUCATION: EducationItem[] = [
     sub: {
       es: 'E.P.E.P. N.º 179, Formosa · Finalizado',
       en: 'E.P.E.P. N.º 179, Formosa · Completed',
+    },
+  },
+];
+
+export const CV_EXPERIENCE: CvExperienceItem[] = [
+  {
+    id: 'support',
+    title: {
+      es: 'Soporte técnico independiente — Formosa, Argentina',
+      en: 'Independent Technical Support — Formosa, Argentina',
+    },
+    date: { es: 'Sep 2024 – Actualidad', en: 'Sep 2024 – Present' },
+    bullets: {
+      es: [
+        'Diagnóstico, reparación y mantenimiento de hardware y software en PCs, notebooks y celulares.',
+        'Instalación de sistemas operativos, recuperación de equipos y configuración de software a pedido de clientes.',
+      ],
+      en: [
+        'Diagnosed, repaired, and maintained hardware and software on PCs, laptops, and phones.',
+        'Installed operating systems, recovered devices, and set up software requested by clients.',
+      ],
+    },
+  },
+  {
+    id: 'brosta',
+    title: {
+      es: 'Brosta S.R.L. — Limpieza y mantenimiento',
+      en: 'Brosta S.R.L. — Cleaning and maintenance',
+    },
+    date: { es: 'Abr 2025 – Ago 2025', en: 'Apr 2025 – Aug 2025' },
+    description: {
+      es: 'Capacitación de personal nuevo e informes escritos de tareas y fallas del sector asignado.',
+      en: 'Trained new staff and wrote task and issue reports for the assigned area.',
     },
   },
 ];

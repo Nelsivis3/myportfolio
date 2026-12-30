@@ -1,6 +1,7 @@
 import { memo, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import {
+  CV_EXPERIENCE,
   EDUCATION,
   PROFILE,
   PROJECTS,
@@ -222,7 +223,24 @@ export const CvModal = memo(function CvModal({ isOpen, lang, onClose }: CvModalP
 
           <div>
             <h4 className="cv-section-title">{ui.cvSecOther}</h4>
-            <p className="cv-text">{ui.cvBrosta}</p>
+            {CV_EXPERIENCE.map((job) => (
+              <div key={job.id} className="cv-project">
+                <p className="cv-row-between">
+                  <span className="cv-row-title">{job.title[lang]}</span>
+                  <span className="cv-row-date">{job.date[lang]}</span>
+                </p>
+                {job.bullets && (
+                  <ul className="cv-bullets">
+                    {job.bullets[lang].map((bullet, idx) => (
+                      <li key={idx}>{bullet}</li>
+                    ))}
+                  </ul>
+                )}
+                {job.description && (
+                  <p className="cv-text">{job.description[lang]}</p>
+                )}
+              </div>
+            ))}
             <p className="cv-text cv-mt-1">
               <strong>{ui.langTitle}:</strong> {ui.langEs} {ui.langEsLvl} ·{' '}
               {ui.langEn} {ui.langEnLvl}
