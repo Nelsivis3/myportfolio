@@ -141,12 +141,11 @@ export function TechIcon({ id }: { id: TechIconId }) {
           <ellipse cx="12" cy="12" rx="10" ry="3.8" transform="rotate(120 12 12)" />
         </svg>
       );
-    case 'angular':
+    case 'typescript':
       return (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="M12 2 21 5.2l-1.4 12.9L12 22l-7.6-3.9L3 5.2 12 2z" />
-          <path d="M12 6.4 8.1 16h1.9l.7-1.9h2.6l.7 1.9h1.9L12 6.4z" />
-          <path d="m11.2 12.4.8-2.2.8 2.2z" />
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="2.5" y="2.5" width="19" height="19" rx="3" stroke="currentColor" strokeWidth={1.7} />
+          <text x="12" y="16.2" textAnchor="middle" fontSize="9.2" fontWeight="700" fontFamily="Arial, sans-serif" fill="currentColor">TS</text>
         </svg>
       );
     case 'vite':

@@ -13,8 +13,8 @@ export type TechIconId =
   | 'html'
   | 'css'
   | 'javascript'
+  | 'typescript'
   | 'react'
-  | 'angular'
   | 'vite'
   | 'rest'
   | 'security'
@@ -29,6 +29,7 @@ export type TechIconId =
 
 export interface StackItem {
   name: string;
+  nameEs?: string;
   icon: TechIconId;
 }
 
@@ -169,9 +170,9 @@ export const UI_COPY: Record<
     themeToDarkAria: 'Activar modo oscuro',
     themeToLightAria: 'Activar modo claro',
     aboutP1:
-      'Soy Nelson, desarrollador de software junior con foco en backend y desarrollo de aplicaciones web. Armo aplicaciones web completas: modelo los datos, diseño la API y desarrollo la interfaz.',
+      'Soy Nelson, desarrollador de software junior con foco en backend y desarrollo de aplicaciones web. Modelo datos relacionales, diseño APIs REST y desarrollo interfaces frontend.',
     aboutP2:
-      'Vengo del soporte técnico, así que encaro cada problema con método. Dejo pruebas automatizadas en las partes importantes para entregar aplicaciones confiables y fáciles de mantener.',
+      'Sumo pruebas automatizadas para construir software confiable y fácil de mantener. Vengo del soporte técnico, así que encaro cada problema con método y experiencia práctica.',
     ctaProjects: 'Ver proyectos',
     ctaCv: 'Descargar CV',
     ctaCvPreview: 'Vista previa',
@@ -208,7 +209,7 @@ export const UI_COPY: Record<
     cvRole: 'Desarrollador de Software Junior',
     cvSecProfile: 'Perfil profesional',
     cvProfile:
-      'Con foco en backend y desarrollo de aplicaciones web. Manejo modelado de datos relacionales, APIs REST, interfaces frontend y pruebas automatizadas para construir software confiable y fácil de mantener. Combino una mirada práctica de la ingeniería con experiencia en soporte técnico y resolución de problemas.',
+      'Con foco en backend y desarrollo de aplicaciones web. Experiencia en modelado de datos relacionales, diseño de APIs REST, interfaces frontend y pruebas automatizadas para construir software confiable y fácil de mantener. Perfil práctico con base previa en soporte técnico y resolución de incidencias.',
     cvLanguages: 'Español (nativo), Inglés (intermedio, B1)',
     cvSecSkills: 'Habilidades técnicas',
     cvSecProjects: 'Proyectos destacados',
@@ -224,9 +225,9 @@ export const UI_COPY: Record<
     themeToDarkAria: 'Switch to dark mode',
     themeToLightAria: 'Switch to light mode',
     aboutP1:
-      "I'm Nelson, a junior software developer focused on backend and web application development. I build complete web applications: I model the data, design the API, and develop the interface.",
+      "I'm Nelson, a junior software developer focused on backend and web application development. I model relational data, design REST APIs, and build frontend interfaces.",
     aboutP2:
-      'I come from technical support, so I approach every problem methodically. I add automated tests to the important parts to deliver reliable, maintainable applications.',
+      'I add automated tests to build reliable, maintainable software. I come from technical support, so I approach every problem methodically and bring hands-on troubleshooting experience.',
     ctaProjects: 'View projects',
     ctaCv: 'Download CV',
     ctaCvPreview: 'Preview',
@@ -263,7 +264,7 @@ export const UI_COPY: Record<
     cvRole: 'Junior Software Developer',
     cvSecProfile: 'Professional summary',
     cvProfile:
-      'Focused on backend and web application development. Skilled in relational data modeling, REST APIs, frontend interfaces, and automated testing to build reliable, maintainable software. Combines a practical engineering mindset with hands-on experience in technical support and troubleshooting.',
+      'Focused on backend and web application development. Hands-on experience in relational data modeling, REST API design, frontend interfaces, and automated testing to build reliable, maintainable software. Practical profile with a background in technical support and issue resolution.',
     cvLanguages: 'Spanish (native), English (intermediate, B1)',
     cvSecSkills: 'Technical skills',
     cvSecProjects: 'Featured projects',
@@ -293,8 +294,8 @@ export const STACK_GROUPS: StackGroup[] = [
       { name: 'HTML', icon: 'html' },
       { name: 'CSS', icon: 'css' },
       { name: 'JavaScript', icon: 'javascript' },
+      { name: 'TypeScript', icon: 'typescript' },
       { name: 'React', icon: 'react' },
-      { name: 'Angular', icon: 'angular' },
       { name: 'Vite', icon: 'vite' },
     ],
   },
@@ -304,9 +305,9 @@ export const STACK_GROUPS: StackGroup[] = [
     items: [
       { name: 'REST APIs', icon: 'rest' },
       { name: 'RBAC', icon: 'security' },
-      { name: 'Web Security', icon: 'security' },
-      { name: 'Unit Testing', icon: 'testing' },
-      { name: 'E2E Testing', icon: 'playwright' },
+      { name: 'Web Security', nameEs: 'Seguridad web', icon: 'security' },
+      { name: 'Unit Testing', nameEs: 'Pruebas unitarias', icon: 'testing' },
+      { name: 'E2E Testing', nameEs: 'Pruebas E2E', icon: 'playwright' },
       { name: 'CI/CD', icon: 'cicd' },
     ],
   },
@@ -338,6 +339,7 @@ export const PROJECTS: ProjectEntry[] = [
       { name: 'Django REST Framework', icon: 'drf' },
       { name: 'PostgreSQL', icon: 'postgresql' },
       { name: 'React', icon: 'react' },
+      { name: 'TypeScript', icon: 'typescript' },
       { name: 'Vite', icon: 'vite' },
       { name: 'Docker', icon: 'docker' },
       { name: 'GitHub Actions', icon: 'actions' },
@@ -367,9 +369,9 @@ export const PROJECTS: ProjectEntry[] = [
           'Docker con Gunicorn y WhiteNoise, tests con pytest y Playwright, CI en GitHub Actions y deploy en Render Free + Neon Free.',
         ],
         cvBullets: [
-          'Hice una app full stack de reservas y agenda con Django, PostgreSQL y React, con roles de cliente, profesional y administrador.',
-          'Evité turnos superpuestos con select_for_update() y una restricción de exclusión de PostgreSQL, y sumé integraciones OAuth con Google Calendar/Meet, Outlook/Teams y Zoom.',
-          'Agregué modo demo, tests unitarios y E2E con pytest y Playwright, CI con GitHub Actions y deploy con Docker en Render y Neon.',
+          'Desarrollo de aplicación web con Django, PostgreSQL y React, incluyendo autenticación, API REST y permisos por rol (cliente, profesional y administrador).',
+          'Prevención de turnos superpuestos mediante select_for_update() y restricciones de exclusión en PostgreSQL, junto con integraciones OAuth para Google Calendar/Meet, Outlook/Teams y Zoom.',
+          'Implementación de modo demo, pruebas unitarias y E2E con pytest y Playwright, integración continua con GitHub Actions y despliegue con Docker en Render y Neon.',
         ],
         status:
           'Demo online en Render Free + Neon Free con datos de ejemplo y acceso en un clic (puede tardar hasta 1 minuto si estaba dormida).',
@@ -394,9 +396,9 @@ export const PROJECTS: ProjectEntry[] = [
           'Docker with Gunicorn and WhiteNoise, pytest and Playwright tests, GitHub Actions CI, and deployment on Render Free + Neon Free.',
         ],
         cvBullets: [
-          'Built a full stack booking and scheduling app with Django, PostgreSQL, and React, with client, professional, and admin roles.',
-          'Prevented overlapping appointments with select_for_update() and a PostgreSQL exclusion constraint, and added OAuth integrations with Google Calendar/Meet, Outlook/Teams, and Zoom.',
-          'Added demo mode, unit and E2E tests with pytest and Playwright, GitHub Actions CI, and Docker deployment on Render and Neon.',
+          'Developed a web application with Django, PostgreSQL, and React, including authentication, a REST API, and role-based permissions (client, professional, and administrator).',
+          'Prevented overlapping appointments using select_for_update() and PostgreSQL exclusion constraints, along with OAuth integrations for Google Calendar/Meet, Outlook/Teams, and Zoom.',
+          'Implemented demo mode, unit and E2E tests with pytest and Playwright, GitHub Actions continuous integration, and Docker deployment on Render and Neon.',
         ],
         status:
           'Demo online on Render Free + Neon Free with sample data and one-click access (may take up to 1 minute if it was asleep).',
@@ -408,14 +410,14 @@ export const PROJECTS: ProjectEntry[] = [
 export const EDUCATION: EducationItem[] = [
   {
     id: 'utn',
-    date: { es: 'Previsto dic 2026', en: 'Expected Dec 2026' },
+    date: { es: 'Dic 2026 – Actualidad', en: 'Dec 2026 – Present' },
     title: {
       es: 'Tecnicatura Universitaria en Programación',
       en: 'Higher Technician in Programming (Tecnicatura Universitaria en Programación)',
     },
     sub: {
-      es: 'UTN - Facultad Regional de Resistencia',
-      en: 'UTN - Facultad Regional de Resistencia',
+      es: 'UTN — Facultad Regional de Resistencia',
+      en: 'UTN — Facultad Regional de Resistencia',
     },
   },
   {

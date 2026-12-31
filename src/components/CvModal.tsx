@@ -181,7 +181,11 @@ export const CvModal = memo(function CvModal({ isOpen, lang, onClose }: CvModalP
             {STACK_GROUPS.map((group) => (
               <p key={group.id} className="cv-text">
                 <strong>{group.title[lang]}:</strong>{' '}
-                {group.items.map((item) => item.name).join(', ')}
+                {group.items
+                  .map((item) =>
+                    lang === 'es' ? item.nameEs ?? item.name : item.name
+                  )
+                  .join(', ')}
               </p>
             ))}
             <p className="cv-text">

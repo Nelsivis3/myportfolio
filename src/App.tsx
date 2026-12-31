@@ -723,7 +723,7 @@ export function App({ initialRoute = { lang: 'es', projectKey: null } }: AppProp
                       {group.items.map((item) => (
                         <span key={item.name} className="tech-chip">
                           <TechIcon id={item.icon} />
-                          {item.name}
+                          {lang === 'es' ? item.nameEs ?? item.name : item.name}
                         </span>
                       ))}
                     </div>
