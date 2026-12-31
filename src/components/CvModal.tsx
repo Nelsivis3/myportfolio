@@ -141,23 +141,24 @@ export const CvModal = memo(function CvModal({ isOpen, lang, onClose }: CvModalP
             <h3 className="cv-name">{PROFILE.fullName}</h3>
             <p className="cv-role">{ui.cvRole}</p>
             <p className="cv-contact">
-              {PROFILE.location} · {PROFILE.phone} ·{' '}
-              <a href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>
+              {PROFILE.location} ·{' '}
+              <a href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a> ·{' '}
+              {PROFILE.phone}
               <br />
-              <a
-                href={PROFILE.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {PROFILE.githubHandle}
-              </a>{' '}
-              ·{' '}
               <a
                 href={PROFILE.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
               >
                 {PROFILE.linkedinHandle}
+              </a>{' '}
+              ·{' '}
+              <a
+                href={PROFILE.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {PROFILE.githubHandle}
               </a>{' '}
               ·{' '}
               <a
@@ -183,6 +184,9 @@ export const CvModal = memo(function CvModal({ isOpen, lang, onClose }: CvModalP
                 {group.items.map((item) => item.name).join(', ')}
               </p>
             ))}
+            <p className="cv-text">
+              <strong>{ui.langTitle}:</strong> {ui.cvLanguages}
+            </p>
           </div>
 
           {PROJECTS.length > 0 && (
@@ -241,10 +245,6 @@ export const CvModal = memo(function CvModal({ isOpen, lang, onClose }: CvModalP
                 )}
               </div>
             ))}
-            <p className="cv-text cv-mt-1">
-              <strong>{ui.langTitle}:</strong> {ui.langEs} {ui.langEsLvl} ·{' '}
-              {ui.langEn} {ui.langEnLvl}
-            </p>
           </div>
         </div>
       </div>

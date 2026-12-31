@@ -153,6 +153,7 @@ export const UI_COPY: Record<
     cvRole: string;
     cvSecProfile: string;
     cvProfile: string;
+    cvLanguages: string;
     cvSecSkills: string;
     cvSecProjects: string;
     cvSecEdu: string;
@@ -168,9 +169,9 @@ export const UI_COPY: Record<
     themeToDarkAria: 'Activar modo oscuro',
     themeToLightAria: 'Activar modo claro',
     aboutP1:
-      'Soy Nelson, desarrollador full stack junior con foco en backend. Armo aplicaciones web completas: modelo los datos, desarrollo la API y la interfaz.',
+      'Soy Nelson, desarrollador de software junior con foco en backend y desarrollo web full stack. Armo aplicaciones web completas: modelo los datos, diseño la API y desarrollo la interfaz.',
     aboutP2:
-      'Entiendo el problema antes de escribir código. Dejo pruebas en las partes importantes para poder cambiar cosas sin romper el resto.',
+      'Vengo del soporte técnico, así que encaro cada problema con método. Dejo pruebas automatizadas en las partes importantes para entregar aplicaciones confiables y fáciles de mantener.',
     ctaProjects: 'Ver proyectos',
     ctaCv: 'Descargar CV',
     ctaCvPreview: 'Vista previa',
@@ -204,14 +205,15 @@ export const UI_COPY: Record<
     cvModalTitle: 'Vista previa del CV',
     cvPrint: 'Imprimir / Guardar PDF',
     cvDownloadPdf: 'Descargar PDF',
-    cvRole: 'Desarrollador Full Stack Junior',
+    cvRole: 'Desarrollador de Software Junior',
     cvSecProfile: 'Perfil profesional',
     cvProfile:
-      'Desarrollador full stack junior con foco en backend. Armo aplicaciones web completas: modelo los datos, desarrollo la API y la interfaz. Entiendo el problema antes de escribir código y dejo pruebas en las partes importantes para poder cambiar cosas sin romper el resto.',
+      'Desarrollador de software junior con foco en backend y desarrollo web full stack. Con experiencia en modelado de datos relacionales, diseño de APIs REST, interfaces frontend y pruebas automatizadas para entregar aplicaciones confiables y mantenibles. Enfoque analítico y experiencia práctica en soporte técnico y resolución de problemas.',
+    cvLanguages: 'Español (nativo), Inglés (intermedio, B1)',
     cvSecSkills: 'Habilidades técnicas',
     cvSecProjects: 'Proyectos destacados',
     cvSecEdu: 'Formación y certificaciones',
-    cvSecOther: 'Experiencia e idiomas',
+    cvSecOther: 'Experiencia',
   },
   en: {
     skipLink: 'Skip to content',
@@ -222,9 +224,9 @@ export const UI_COPY: Record<
     themeToDarkAria: 'Switch to dark mode',
     themeToLightAria: 'Switch to light mode',
     aboutP1:
-      "I'm Nelson, a junior full stack developer focused on backend. I build complete web applications: I model the data, build the API, and develop the interface.",
+      "I'm Nelson, a junior software developer focused on backend and full stack web development. I build complete web applications: I model the data, design the API, and develop the interface.",
     aboutP2:
-      'I understand the problem before writing code. I write tests for the important parts so I can change things without breaking the rest.',
+      'I come from technical support, so I approach every problem methodically. I add automated tests to the important parts to deliver reliable, maintainable applications.',
     ctaProjects: 'View projects',
     ctaCv: 'Download CV',
     ctaCvPreview: 'Preview',
@@ -258,14 +260,15 @@ export const UI_COPY: Record<
     cvModalTitle: 'CV Preview',
     cvPrint: 'Print / Save PDF',
     cvDownloadPdf: 'Download PDF',
-    cvRole: 'Junior Full Stack Developer',
+    cvRole: 'Junior Software Developer',
     cvSecProfile: 'Professional summary',
     cvProfile:
-      'Junior full stack developer focused on backend. I build complete web applications: I model the data, build the API, and develop the interface. I understand the problem before writing code and write tests for the important parts so I can change things without breaking the rest.',
+      'Junior Software Developer focused on backend and full stack web development. Experienced in relational data modeling, REST API design, frontend interfaces, and automated testing to deliver reliable, maintainable applications. Strong analytical approach with hands-on background in technical support and issue resolution.',
+    cvLanguages: 'Spanish (native), English (intermediate, B1)',
     cvSecSkills: 'Technical skills',
     cvSecProjects: 'Featured projects',
     cvSecEdu: 'Education & certifications',
-    cvSecOther: 'Experience & languages',
+    cvSecOther: 'Experience',
   },
 };
 
@@ -364,9 +367,9 @@ export const PROJECTS: ProjectEntry[] = [
           'Docker con Gunicorn y WhiteNoise, tests con pytest y Playwright, CI en GitHub Actions y deploy en Render Free + Neon Free.',
         ],
         cvBullets: [
-          'Hice una app de reservas y agenda con Django, PostgreSQL y React, con roles de cliente, profesional y administrador.',
+          'Hice una app full stack de reservas y agenda con Django, PostgreSQL y React, con roles de cliente, profesional y administrador.',
           'Evité turnos superpuestos con select_for_update() y una restricción de exclusión de PostgreSQL, y sumé integraciones OAuth con Google Calendar/Meet, Outlook/Teams y Zoom.',
-          'Agregué modo demo, tests con pytest y Playwright, CI con GitHub Actions y deploy con Docker en Render Free + Neon Free.',
+          'Agregué modo demo, tests unitarios y E2E con pytest y Playwright, CI con GitHub Actions y deploy con Docker en Render y Neon.',
         ],
         status:
           'Demo online en Render Free + Neon Free con datos de ejemplo y acceso en un clic (puede tardar hasta 1 minuto si estaba dormida).',
@@ -391,9 +394,9 @@ export const PROJECTS: ProjectEntry[] = [
           'Docker with Gunicorn and WhiteNoise, pytest and Playwright tests, GitHub Actions CI, and deployment on Render Free + Neon Free.',
         ],
         cvBullets: [
-          'Built a booking and scheduling app with Django, PostgreSQL, and React, with client, professional, and admin roles.',
+          'Built a full stack booking and scheduling app with Django, PostgreSQL, and React, with client, professional, and admin roles.',
           'Prevented overlapping appointments with select_for_update() and a PostgreSQL exclusion constraint, and added OAuth integrations with Google Calendar/Meet, Outlook/Teams, and Zoom.',
-          'Added demo mode, pytest and Playwright tests, GitHub Actions CI, and Docker deployment on Render Free + Neon Free.',
+          'Added demo mode, unit and E2E tests with pytest and Playwright, GitHub Actions CI, and Docker deployment on Render and Neon.',
         ],
         status:
           'Demo online on Render Free + Neon Free with sample data and one-click access (may take up to 1 minute if it was asleep).',
@@ -405,38 +408,26 @@ export const PROJECTS: ProjectEntry[] = [
 export const EDUCATION: EducationItem[] = [
   {
     id: 'utn',
-    date: { es: 'DIC 2026', en: 'DEC 2026' },
+    date: { es: 'Previsto dic 2026', en: 'Expected Dec 2026' },
     title: {
       es: 'Tecnicatura Universitaria en Programación',
-      en: 'Higher Technician in Software Development',
+      en: 'Higher Technician in Programming (Tecnicatura Universitaria en Programación)',
     },
     sub: {
-      es: 'UTN - Facultad Regional Resistencia · En curso',
-      en: 'UTN - Facultad Regional Resistencia · In progress',
+      es: 'UTN - Facultad Regional de Resistencia',
+      en: 'UTN - Facultad Regional de Resistencia',
     },
   },
   {
     id: 'cs50',
-    date: { es: 'SEP — DIC 2026', en: 'SEP — DEC 2026' },
+    date: { es: 'Sep 2026 – Dic 2026', en: 'Sep 2026 – Dec 2026' },
     title: {
       es: "CS50's Web Programming with Python and JavaScript",
       en: "CS50's Web Programming with Python and JavaScript",
     },
     sub: {
-      es: 'HarvardX / edX · Finalizado',
-      en: 'HarvardX / edX · Completed',
-    },
-  },
-  {
-    id: 'hs',
-    date: { es: 'MAR 2016 – DIC 2023', en: 'MAR 2016 – DEC 2023' },
-    title: {
-      es: 'Bachiller en Ciencias Naturales',
-      en: 'High School Diploma, Natural Sciences',
-    },
-    sub: {
-      es: 'E.P.E.P. N.º 179, Formosa · Finalizado',
-      en: 'E.P.E.P. N.º 179, Formosa · Completed',
+      es: 'HarvardX / edX',
+      en: 'HarvardX / edX',
     },
   },
 ];
@@ -451,25 +442,29 @@ export const CV_EXPERIENCE: CvExperienceItem[] = [
     date: { es: 'Sep 2024 – Actualidad', en: 'Sep 2024 – Present' },
     bullets: {
       es: [
-        'Diagnóstico, reparación y mantenimiento de hardware y software en PCs, notebooks y celulares.',
+        'Diagnóstico, reparación y mantenimiento de hardware y software en PCs, notebooks y dispositivos móviles.',
         'Instalación de sistemas operativos, recuperación de equipos y configuración de software a pedido de clientes.',
       ],
       en: [
-        'Diagnosed, repaired, and maintained hardware and software on PCs, laptops, and phones.',
-        'Installed operating systems, recovered devices, and set up software requested by clients.',
+        'Diagnosed, repaired, and maintained hardware and software on PCs, laptops, and mobile devices.',
+        'Installed operating systems, recovered equipment, and configured software requested by clients.',
       ],
     },
   },
   {
     id: 'brosta',
     title: {
-      es: 'Brosta S.R.L. — Limpieza y mantenimiento',
-      en: 'Brosta S.R.L. — Cleaning and maintenance',
+      es: 'Brosta S.R.L. — Limpieza y mantenimiento (Formosa, Argentina)',
+      en: 'Brosta S.R.L. — Cleaning and Maintenance (Formosa, Argentina)',
     },
     date: { es: 'Abr 2025 – Ago 2025', en: 'Apr 2025 – Aug 2025' },
-    description: {
-      es: 'Capacitación de personal nuevo e informes escritos de tareas y fallas del sector asignado.',
-      en: 'Trained new staff and wrote task and issue reports for the assigned area.',
+    bullets: {
+      es: [
+        'Capacitación de personal nuevo y documentación de tareas completadas e informes de incidentes del sector asignado.',
+      ],
+      en: [
+        'Trained new staff and documented task completion and incident reports for the assigned area.',
+      ],
     },
   },
 ];

@@ -72,14 +72,14 @@ export interface PageMeta {
 
 const HOME_META: Record<Lang, { title: string; description: string }> = {
   es: {
-    title: 'Nelson Sivisstum — Desarrollador Junior (Python / Django)',
+    title: 'Nelson Sivisstum — Desarrollador de Software Junior (Python / Django)',
     description:
-      'Portfolio de Nelson Sivisstum, desarrollador full stack junior con foco en backend: Python, Django, PostgreSQL, React, Docker y CI/CD. Formosa, Argentina.',
+      'Portfolio de Nelson Sivisstum, desarrollador de software junior con foco en backend y desarrollo web full stack: Python, Django, PostgreSQL, React, Docker y CI/CD. Formosa, Argentina.',
   },
   en: {
-    title: 'Nelson Sivisstum — Junior Full Stack Developer (Python / Django)',
+    title: 'Nelson Sivisstum — Junior Software Developer (Python / Django)',
     description:
-      'Portfolio of Nelson Sivisstum, Junior Full Stack Developer focused on backend: Python, Django, PostgreSQL, React, Docker, and CI/CD. Formosa, Argentina.',
+      'Portfolio of Nelson Sivisstum, Junior Software Developer focused on backend and full stack web development: Python, Django, PostgreSQL, React, Docker, and CI/CD. Formosa, Argentina.',
   },
 };
 
@@ -110,7 +110,7 @@ export function getPageMeta(route: PageRoute): PageMeta {
     name: PROFILE.fullName,
     url: SITE_URL,
     jobTitle:
-      lang === 'es' ? 'Desarrollador Junior' : 'Junior Full Stack Developer',
+      lang === 'es' ? 'Desarrollador de Software Junior' : 'Junior Software Developer',
     email: `mailto:${PROFILE.email}`,
     address: {
       '@type': 'PostalAddress',
