@@ -171,9 +171,9 @@ export const UI_COPY: Record<
     themeToDarkAria: 'Activar modo oscuro',
     themeToLightAria: 'Activar modo claro',
     aboutP1:
-      'Soy Nelson, desarrollador de software junior con foco en backend. En Calflow, mi proyecto de reservas y agenda, armé la API con Django y Django REST Framework, modelé los datos en PostgreSQL y evité turnos superpuestos con select_for_update() y una restricción de exclusión. También escribí pruebas con pytest y Playwright e hice la interfaz con React y TypeScript.',
+      'Soy Nelson, desarrollador de software junior con foco en backend. Tengo experiencia en modelado de datos relacionales, APIs REST, interfaces frontend y pruebas automatizadas para construir software confiable y fácil de mantener.',
     aboutP2:
-      'Vengo del soporte técnico, así que antes de tocar código entiendo qué falla y cómo comprobarlo.',
+      'Vengo del soporte técnico, con una base práctica en resolución de incidencias.',
     ctaProjects: 'Ver proyectos',
     ctaCv: 'Descargar CV',
     ctaCvPreview: 'Vista previa',
@@ -227,9 +227,9 @@ export const UI_COPY: Record<
     themeToDarkAria: 'Switch to dark mode',
     themeToLightAria: 'Switch to light mode',
     aboutP1:
-      "I'm Nelson, a junior software developer focused on backend. In Calflow, my booking and scheduling project, I created the API with Django and Django REST Framework, modeled the data in PostgreSQL, and prevented overlapping appointments with select_for_update() and an exclusion constraint. I also wrote tests with pytest and Playwright and built the interface with React and TypeScript.",
+      "I'm Nelson, a junior software developer focused on backend. I have hands-on experience in relational data modeling, REST APIs, frontend interfaces, and automated testing to build reliable, maintainable software.",
     aboutP2:
-      'I come from technical support, so before touching code I first find out what is failing and how to prove the fix.',
+      'I come from technical support, with a practical background in issue resolution.',
     ctaProjects: 'View projects',
     ctaCv: 'Download CV',
     ctaCvPreview: 'Preview',
