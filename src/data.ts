@@ -377,7 +377,7 @@ export const PROJECTS: ProjectEntry[] = [
           'Implementación de modo demo, pruebas unitarias y E2E con pytest y Playwright, integración continua con GitHub Actions y despliegue con Docker en Render y Neon.',
         ],
         status:
-          'Demo online en Render Free + Neon Free con datos de ejemplo y acceso en un clic (puede tardar hasta 1 minuto si estaba dormida).',
+          'Demo online: se entra como cliente o profesional sin crear cuenta; si estaba dormida, puede tardar hasta un minuto en abrir.',
       },
       en: {
         cat: 'Personal project · Booking & scheduling',
@@ -404,7 +404,7 @@ export const PROJECTS: ProjectEntry[] = [
           'Implemented demo mode, unit and E2E tests with pytest and Playwright, GitHub Actions continuous integration, and Docker deployment on Render and Neon.',
         ],
         status:
-          'Demo online on Render Free + Neon Free with sample data and one-click access (may take up to 1 minute if it was asleep).',
+          'Live demo: enter as a client or professional without creating an account; if it was asleep, it may take up to a minute to load.',
       },
     },
   },
