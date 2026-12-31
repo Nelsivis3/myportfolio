@@ -74,12 +74,12 @@ const HOME_META: Record<Lang, { title: string; description: string }> = {
   es: {
     title: 'Nelson Sivisstum — Desarrollador de Software Junior (Python / Django)',
     description:
-      'Portfolio de Nelson Sivisstum, desarrollador de software junior con foco en backend y desarrollo web full stack: Python, Django, PostgreSQL, React, Docker y CI/CD. Formosa, Argentina.',
+      'Portfolio de Nelson Sivisstum, desarrollador de software junior con foco en backend y desarrollo de aplicaciones web: Python, Django, PostgreSQL, React, Docker y CI/CD. Formosa, Argentina.',
   },
   en: {
     title: 'Nelson Sivisstum — Junior Software Developer (Python / Django)',
     description:
-      'Portfolio of Nelson Sivisstum, Junior Software Developer focused on backend and full stack web development: Python, Django, PostgreSQL, React, Docker, and CI/CD. Formosa, Argentina.',
+      'Portfolio of Nelson Sivisstum, Junior Software Developer focused on backend and web application development: Python, Django, PostgreSQL, React, Docker, and CI/CD. Formosa, Argentina.',
   },
 };
 

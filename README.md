@@ -1,6 +1,6 @@
 # Portfolio — Nelson Sivisstum
 
-Portfolio personal de Nelson Sivisstum, desarrollador de software junior con foco en backend y desarrollo web full stack. Reúne proyectos, stack técnico y formación en español e inglés.
+Portfolio personal de Nelson Sivisstum, desarrollador de software junior con foco en backend y desarrollo de aplicaciones web. Reúne proyectos, stack técnico y formación en español e inglés.
 
 Sitio: [nelsonsivisstum.pages.dev](https://nelsonsivisstum.pages.dev)
 
