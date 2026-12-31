@@ -208,7 +208,7 @@ export const UI_COPY: Record<
     cvRole: 'Desarrollador de Software Junior',
     cvSecProfile: 'Perfil profesional',
     cvProfile:
-      'Desarrollador de software junior con foco en backend y desarrollo de aplicaciones web. Manejo modelado de datos relacionales, APIs REST, interfaces frontend y pruebas automatizadas para construir software confiable y fácil de mantener. Combino una mirada práctica de la ingeniería con experiencia en soporte técnico y resolución de problemas.',
+      'Con foco en backend y desarrollo de aplicaciones web. Manejo modelado de datos relacionales, APIs REST, interfaces frontend y pruebas automatizadas para construir software confiable y fácil de mantener. Combino una mirada práctica de la ingeniería con experiencia en soporte técnico y resolución de problemas.',
     cvLanguages: 'Español (nativo), Inglés (intermedio, B1)',
     cvSecSkills: 'Habilidades técnicas',
     cvSecProjects: 'Proyectos destacados',
@@ -263,7 +263,7 @@ export const UI_COPY: Record<
     cvRole: 'Junior Software Developer',
     cvSecProfile: 'Professional summary',
     cvProfile:
-      'Junior Software Developer with a focus on backend and web application development. Skilled in relational data modeling, REST APIs, frontend interfaces, and automated testing to build reliable, maintainable software. Combines a practical engineering mindset with hands-on experience in technical support and troubleshooting.',
+      'Focused on backend and web application development. Skilled in relational data modeling, REST APIs, frontend interfaces, and automated testing to build reliable, maintainable software. Combines a practical engineering mindset with hands-on experience in technical support and troubleshooting.',
     cvLanguages: 'Spanish (native), English (intermediate, B1)',
     cvSecSkills: 'Technical skills',
     cvSecProjects: 'Featured projects',
