@@ -173,7 +173,7 @@ export const UI_COPY: Record<
     aboutP1:
       'Soy Nelson, desarrollador de software junior con foco en backend. Tengo experiencia en modelado de datos relacionales, APIs REST, interfaces frontend y pruebas automatizadas para construir software confiable y fácil de mantener.',
     aboutP2:
-      'Vengo del soporte técnico, con una base práctica en resolución de incidencias.',
+      'Trabajo end-to-end: arquitectura, frontend y backend, modelado de datos y despliegue. Vengo del soporte técnico, con una base práctica en resolución de incidencias.',
     ctaProjects: 'Ver proyectos',
     ctaCv: 'Descargar CV',
     ctaCvPreview: 'Vista previa',
@@ -229,7 +229,7 @@ export const UI_COPY: Record<
     aboutP1:
       "I'm Nelson, a junior software developer focused on backend. I have hands-on experience in relational data modeling, REST APIs, frontend interfaces, and automated testing to build reliable, maintainable software.",
     aboutP2:
-      'I come from technical support, with a practical background in issue resolution.',
+      'I work end-to-end: architecture, frontend and backend, data modeling, and deployment. I come from technical support, with a practical background in issue resolution.',
     ctaProjects: 'View projects',
     ctaCv: 'Download CV',
     ctaCvPreview: 'Preview',
