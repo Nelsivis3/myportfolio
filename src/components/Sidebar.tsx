@@ -1,4 +1,4 @@
-import { memo, useEffect, useState } from 'react';
+import { memo, useEffect, useRef, useState } from 'react';
 import {
   NAV_ITEMS,
   PROFILE,
@@ -47,6 +47,7 @@ export const Sidebar = memo(function Sidebar({
   onToggleTheme,
 }: SidebarProps) {
   const [clock, setClock] = useState<string>('');
+  const mobileNavRef = useRef<HTMLElement | null>(null);
   const copy = UI_COPY[lang];
   const navItems = PROJECTS.length > 0
     ? NAV_ITEMS
@@ -61,6 +62,27 @@ export const Sidebar = memo(function Sidebar({
     }, 30000);
     return () => window.clearInterval(timer);
   }, []);
+
+  // Mantiene visible la sección activa en la navegación móvil al hacer scroll.
+  useEffect(() => {
+    const nav = mobileNavRef.current;
+    if (!nav || !window.matchMedia('(max-width: 1023px)').matches) return;
+    const activeLink = nav.querySelector<HTMLElement>(
+      '.mobile-nav-link.is-active'
+    );
+    if (!activeLink) return;
+    const navRect = nav.getBoundingClientRect();
+    const linkRect = activeLink.getBoundingClientRect();
+    const target =
+      nav.scrollLeft +
+      (linkRect.left - navRect.left) -
+      (nav.clientWidth - linkRect.width) / 2;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    nav.scrollTo({
+      left: Math.max(0, target),
+      behavior: reduced ? 'auto' : 'smooth',
+    });
+  }, [activeSection, lang]);
 
   const renderUtilityControls = () => (
     <div className="utility-row">
@@ -104,7 +126,11 @@ export const Sidebar = memo(function Sidebar({
           </a>
           {renderUtilityControls()}
         </div>
-        <nav className="mobile-nav" aria-label={copy.navAria}>
+        <nav
+          ref={mobileNavRef}
+          className="mobile-nav"
+          aria-label={copy.navAria}
+        >
           {navItems.map((item) => {
             const active = activeSection === item.id;
             return (
