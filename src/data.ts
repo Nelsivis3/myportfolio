@@ -408,6 +408,76 @@ export const PROJECTS: ProjectEntry[] = [
       },
     },
   },
+  {
+    key: 'evalgate',
+    slug: 'evalgate',
+    img: '/img/evalgate-960.webp',
+    imgSmall: '/img/evalgate-480.webp',
+    fallback: '/img/fallback.svg',
+    techs: [
+      { name: 'Python', icon: 'python' },
+      { name: 'pytest', icon: 'pytest' },
+      { name: 'Docker', icon: 'docker' },
+      { name: 'GitHub Actions', icon: 'actions' },
+    ],
+    repo: 'https://github.com/Nelsivis3/evalgate',
+    copy: {
+      es: {
+        cat: 'Proyecto personal · Evaluación de IA',
+        title: 'EvalGate',
+        subtitle: 'Evaluación y compuerta de CI para asistentes de IA',
+        cardSummary:
+          'Una herramienta para evaluar asistentes de IA antes de publicar cambios: corre una suite de casos y frena el CI si las métricas caen contra un baseline. Trae un asistente de soporte offline para probarla sin claves.',
+        period: 'Dic 2026',
+        overview:
+          'Herramienta de evaluación y compuerta de CI para asistentes de IA. Corre una suite de casos contra un asistente, puntúa las respuestas y decide si un cambio pasa o se frena.',
+        problem:
+          'Probar un asistente a mano no dice si un cambio mejoró las respuestas o rompió casos que antes funcionaban.',
+        solution:
+          'Armé una CLI que corre un dataset JSONL contra un asistente, puntúa cada respuesta con assertions declarativas y compara las métricas contra un baseline versionado. Si el pass rate no llega al umbral o cae más de lo permitido, la compuerta falla con código 1 y el CI se corta.',
+        technicalDetails: [
+          'Python 3.12 sin dependencias en runtime: la configuración TOML, el dataset JSONL, el ranking BM25 y el cliente HTTP usan solo la biblioteca estándar.',
+          'Target demo-rag offline con BM25 sobre 19 artículos de soporte y umbral de abstención configurable, más un adaptador opcional openai-compatible para Ollama u otras APIs.',
+          'Métricas con IC 95 % por bootstrap y semilla fija, gates absolutos y de regresión por tag, y baseline con SHA-256 del dataset y nombre del target.',
+          'Reportes JSON, Markdown para GitHub Actions y HTML autocontenido sin recursos externos; Action compuesta, imagen Docker y CI con ruff y pytest al 99 % de cobertura.',
+        ],
+        cvBullets: [
+          'Desarrollo de una CLI en Python sin dependencias en runtime para evaluar asistentes de IA con datasets JSONL y assertions declarativas.',
+          'Cálculo de métricas con IC 95 % por bootstrap y aplicación de gates absolutos y de regresión contra un baseline versionado, con reportes HTML, Markdown y JSON.',
+          'Inclusión de un target RAG offline con BM25, un adaptador OpenAI-compatible, GitHub Action compuesta, imagen Docker y CI con pytest y ruff.',
+        ],
+        status:
+          'Código terminado con 287 tests y 99 % de cobertura; la suite demo corre sin claves externas.',
+      },
+      en: {
+        cat: 'Personal project · AI evaluation',
+        title: 'EvalGate',
+        subtitle: 'Evaluation and CI gate for AI assistants',
+        cardSummary:
+          'A tool to evaluate AI assistants before shipping changes: it runs a suite of cases and fails CI when metrics drop against a baseline. It includes an offline support assistant so you can try it without API keys.',
+        period: 'Dec 2026',
+        overview:
+          'Evaluation and CI gate for AI assistants. It runs a suite of cases against an assistant, scores each response, and decides whether a change ships or stops.',
+        problem:
+          'Testing an assistant by hand does not tell you whether a change improved answers or broke cases that used to pass.',
+        solution:
+          'I built a CLI that runs a JSONL dataset against an assistant, scores each response with declarative assertions, and compares metrics against a versioned baseline. If the pass rate misses its threshold or drops more than allowed, the gate fails with exit code 1 and stops CI.',
+        technicalDetails: [
+          'Python 3.12 with no runtime dependencies: the TOML config, JSONL dataset, BM25 ranking, and HTTP client use only the standard library.',
+          'Offline demo-rag target with BM25 over 19 support articles and a configurable abstention threshold, plus an optional openai-compatible adapter for Ollama or other APIs.',
+          'Metrics with 95% bootstrap confidence intervals and a fixed seed, absolute and per-tag regression gates, and a baseline keyed by dataset SHA-256 and target name.',
+          'JSON reports, Markdown for GitHub Actions, and a self-contained HTML report with no external resources; composite Action, Docker image, and CI with ruff and pytest at 99% coverage.',
+        ],
+        cvBullets: [
+          'Built a zero-dependency Python CLI to evaluate AI assistants with JSONL datasets and declarative assertions.',
+          'Computed metrics with 95% bootstrap confidence intervals and enforced absolute and regression gates against a versioned baseline, with HTML, Markdown, and JSON reports.',
+          'Included an offline BM25 RAG target, an OpenAI-compatible adapter, a composite GitHub Action, a Docker image, and CI with pytest and ruff.',
+        ],
+        status:
+          'Code complete with 287 tests and 99% coverage; the demo suite runs without external API keys.',
+      },
+    },
+  },
 ];
 
 export const EDUCATION: EducationItem[] = [
