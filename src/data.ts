@@ -159,6 +159,7 @@ export const UI_COPY: Record<
     cvSecProjects: string;
     cvSecEdu: string;
     cvSecOther: string;
+    cvProjectType: string;
   }
 > = {
   es: {
@@ -170,9 +171,9 @@ export const UI_COPY: Record<
     themeToDarkAria: 'Activar modo oscuro',
     themeToLightAria: 'Activar modo claro',
     aboutP1:
-      'Soy Nelson, desarrollador de software junior con foco en backend y desarrollo de aplicaciones web. Modelo datos relacionales, diseño APIs REST y desarrollo interfaces frontend.',
+      'Soy Nelson, desarrollador de software junior con foco en backend y desarrollo de aplicaciones web. Tengo experiencia en modelado de datos relacionales, diseño de APIs REST, interfaces frontend y pruebas automatizadas para construir software confiable y fácil de mantener.',
     aboutP2:
-      'Sumo pruebas automatizadas para construir software confiable y fácil de mantener. Vengo del soporte técnico, así que encaro cada problema con método y experiencia práctica.',
+      'Combino un perfil práctico con base previa en soporte técnico y resolución de incidencias.',
     ctaProjects: 'Ver proyectos',
     ctaCv: 'Descargar CV',
     ctaCvPreview: 'Vista previa',
@@ -215,6 +216,7 @@ export const UI_COPY: Record<
     cvSecProjects: 'Proyectos destacados',
     cvSecEdu: 'Formación y certificaciones',
     cvSecOther: 'Experiencia',
+    cvProjectType: 'Proyecto personal',
   },
   en: {
     skipLink: 'Skip to content',
@@ -225,9 +227,9 @@ export const UI_COPY: Record<
     themeToDarkAria: 'Switch to dark mode',
     themeToLightAria: 'Switch to light mode',
     aboutP1:
-      "I'm Nelson, a junior software developer focused on backend and web application development. I model relational data, design REST APIs, and build frontend interfaces.",
+      "I'm Nelson, a junior software developer focused on backend and web application development. I have hands-on experience in relational data modeling, REST API design, frontend interfaces, and automated testing to build reliable, maintainable software.",
     aboutP2:
-      'I add automated tests to build reliable, maintainable software. I come from technical support, so I approach every problem methodically and bring hands-on troubleshooting experience.',
+      'I bring a practical approach backed by hands-on experience in technical support and issue resolution.',
     ctaProjects: 'View projects',
     ctaCv: 'Download CV',
     ctaCvPreview: 'Preview',
@@ -270,6 +272,7 @@ export const UI_COPY: Record<
     cvSecProjects: 'Featured projects',
     cvSecEdu: 'Education & certifications',
     cvSecOther: 'Experience',
+    cvProjectType: 'Personal project',
   },
 };
 

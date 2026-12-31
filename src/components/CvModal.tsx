@@ -141,10 +141,9 @@ export const CvModal = memo(function CvModal({ isOpen, lang, onClose }: CvModalP
             <h3 className="cv-name">{PROFILE.fullName}</h3>
             <p className="cv-role">{ui.cvRole}</p>
             <p className="cv-contact">
-              {PROFILE.location} ·{' '}
-              <a href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a> ·{' '}
-              {PROFILE.phone}
-              <br />
+              {PROFILE.location} |{' '}
+              <a href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a> |{' '}
+              {PROFILE.phone} |{' '}
               <a
                 href={PROFILE.linkedinUrl}
                 target="_blank"
@@ -152,7 +151,7 @@ export const CvModal = memo(function CvModal({ isOpen, lang, onClose }: CvModalP
               >
                 {PROFILE.linkedinHandle}
               </a>{' '}
-              ·{' '}
+              |{' '}
               <a
                 href={PROFILE.githubUrl}
                 target="_blank"
@@ -160,7 +159,7 @@ export const CvModal = memo(function CvModal({ isOpen, lang, onClose }: CvModalP
               >
                 {PROFILE.githubHandle}
               </a>{' '}
-              ·{' '}
+              |{' '}
               <a
                 href={`https://${PROFILE.site}/`}
                 target="_blank"
@@ -176,28 +175,15 @@ export const CvModal = memo(function CvModal({ isOpen, lang, onClose }: CvModalP
             <p className="cv-text">{ui.cvProfile}</p>
           </div>
 
-          <div>
-            <h4 className="cv-section-title">{ui.cvSecSkills}</h4>
-            {STACK_GROUPS.map((group) => (
-              <p key={group.id} className="cv-text">
-                <strong>{group.title[lang]}:</strong>{' '}
-                {group.items
-                  .map((item) =>
-                    lang === 'es' ? item.nameEs ?? item.name : item.name
-                  )
-                  .join(', ')}
-              </p>
-            ))}
-            <p className="cv-text">
-              <strong>{ui.langTitle}:</strong> {ui.cvLanguages}
-            </p>
-          </div>
-
           {PROJECTS.length > 0 && (
             <div>
               <h4 className="cv-section-title">{ui.cvSecProjects}</h4>
               {PROJECTS.map((project) => {
                 const copy = project.copy[lang];
+                const demoLabel = project.demo
+                  ?.replace(/^https?:\/\//, '')
+                  .replace(/\/$/, '');
+                const repoLabel = project.repo.replace(/^https?:\/\//, '');
                 return (
                   <div key={project.key} className="cv-project">
                     <p className="cv-row-between">
@@ -205,6 +191,29 @@ export const CvModal = memo(function CvModal({ isOpen, lang, onClose }: CvModalP
                         {copy.title} — {copy.subtitle}
                       </span>
                       <span className="cv-row-date">{copy.period}</span>
+                    </p>
+                    <p className="cv-project-meta">
+                      {ui.cvProjectType}
+                      {project.demo && (
+                        <>
+                          {' · Demo: '}
+                          <a
+                            href={project.demo}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            {demoLabel}
+                          </a>
+                        </>
+                      )}
+                      {' · GitHub: '}
+                      <a
+                        href={project.repo}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {repoLabel}
+                      </a>
                     </p>
                     <ul className="cv-bullets">
                       {copy.cvBullets.map((bullet, idx) => (
@@ -216,18 +225,6 @@ export const CvModal = memo(function CvModal({ isOpen, lang, onClose }: CvModalP
               })}
             </div>
           )}
-
-          <div>
-            <h4 className="cv-section-title">{ui.cvSecEdu}</h4>
-            {EDUCATION.map((item) => (
-              <p key={item.id} className="cv-row-between">
-                <span>
-                  <strong>{item.title[lang]}</strong> — {item.sub[lang]}
-                </span>
-                <span className="cv-row-date">{item.date[lang]}</span>
-              </p>
-            ))}
-          </div>
 
           <div>
             <h4 className="cv-section-title">{ui.cvSecOther}</h4>
@@ -249,6 +246,36 @@ export const CvModal = memo(function CvModal({ isOpen, lang, onClose }: CvModalP
                 )}
               </div>
             ))}
+          </div>
+
+          <div>
+            <h4 className="cv-section-title">{ui.cvSecEdu}</h4>
+            {EDUCATION.map((item) => (
+              <div key={item.id} className="cv-project">
+                <p className="cv-row-between">
+                  <span className="cv-row-title">{item.sub[lang]}</span>
+                  <span className="cv-row-date">{item.date[lang]}</span>
+                </p>
+                <p className="cv-text">{item.title[lang]}</p>
+              </div>
+            ))}
+          </div>
+
+          <div>
+            <h4 className="cv-section-title">{ui.cvSecSkills}</h4>
+            {STACK_GROUPS.map((group) => (
+              <p key={group.id} className="cv-text">
+                <strong>{group.title[lang]}:</strong>{' '}
+                {group.items
+                  .map((item) =>
+                    lang === 'es' ? item.nameEs ?? item.name : item.name
+                  )
+                  .join(', ')}
+              </p>
+            ))}
+            <p className="cv-text">
+              <strong>{ui.langTitle}:</strong> {ui.cvLanguages}
+            </p>
           </div>
         </div>
       </div>
