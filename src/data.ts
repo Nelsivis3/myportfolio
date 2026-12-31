@@ -439,7 +439,7 @@ export const PROJECTS: ProjectEntry[] = [
           'Python 3.12 sin dependencias en runtime: la configuración TOML, el dataset JSONL, el ranking BM25 y el cliente HTTP usan solo la biblioteca estándar.',
           'Target demo-rag offline con BM25 sobre 19 artículos de soporte y umbral de abstención configurable, más un adaptador opcional openai-compatible para Ollama u otras APIs.',
           'Métricas con IC 95 % por bootstrap y semilla fija, gates absolutos y de regresión por tag, y baseline con SHA-256 del dataset y nombre del target.',
-          'Reportes JSON, Markdown para GitHub Actions y HTML autocontenido sin recursos externos; Action compuesta, imagen Docker y CI con ruff y pytest al 99 % de cobertura.',
+          'Reportes JSON, Markdown para GitHub Actions y HTML autocontenido sin recursos externos; Action compuesta, imagen Docker y CI con ruff y pytest.',
         ],
         cvBullets: [
           'Desarrollo de una CLI en Python sin dependencias en runtime para evaluar asistentes de IA con datasets JSONL y assertions declarativas.',
@@ -447,7 +447,7 @@ export const PROJECTS: ProjectEntry[] = [
           'Inclusión de un target RAG offline con BM25, un adaptador OpenAI-compatible, GitHub Action compuesta, imagen Docker y CI con pytest y ruff.',
         ],
         status:
-          'Código terminado con 287 tests y 99 % de cobertura; la suite demo corre sin claves externas.',
+          'La suite demo se corre en local sin claves ni red con python -m evalgate run --config evalsuite.toml.',
       },
       en: {
         cat: 'Personal project · AI evaluation',
@@ -466,7 +466,7 @@ export const PROJECTS: ProjectEntry[] = [
           'Python 3.12 with no runtime dependencies: the TOML config, JSONL dataset, BM25 ranking, and HTTP client use only the standard library.',
           'Offline demo-rag target with BM25 over 19 support articles and a configurable abstention threshold, plus an optional openai-compatible adapter for Ollama or other APIs.',
           'Metrics with 95% bootstrap confidence intervals and a fixed seed, absolute and per-tag regression gates, and a baseline keyed by dataset SHA-256 and target name.',
-          'JSON reports, Markdown for GitHub Actions, and a self-contained HTML report with no external resources; composite Action, Docker image, and CI with ruff and pytest at 99% coverage.',
+          'JSON reports, Markdown for GitHub Actions, and a self-contained HTML report with no external resources; composite Action, Docker image, and CI with ruff and pytest.',
         ],
         cvBullets: [
           'Built a zero-dependency Python CLI to evaluate AI assistants with JSONL datasets and declarative assertions.',
@@ -474,7 +474,7 @@ export const PROJECTS: ProjectEntry[] = [
           'Included an offline BM25 RAG target, an OpenAI-compatible adapter, a composite GitHub Action, a Docker image, and CI with pytest and ruff.',
         ],
         status:
-          'Code complete with 287 tests and 99% coverage; the demo suite runs without external API keys.',
+          'The demo suite runs locally with no API keys or network access: python -m evalgate run --config evalsuite.toml.',
       },
     },
   },
