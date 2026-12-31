@@ -676,8 +676,9 @@ export function App({ initialRoute = { lang: 'es', projectKey: null } }: AppProp
                   {PROFILE.fullName} — {copy.cvRole}
                 </h1>
                 <div className="about-copy">
-                  <p>{copy.aboutP1}</p>
-                  <p>{copy.aboutP2}</p>
+                  <p>
+                    {copy.aboutP1} {copy.aboutP2}
+                  </p>
                 </div>
 
                 <div className="about-actions">
