@@ -443,7 +443,7 @@ export const PROJECTS: ProjectEntry[] = [
         ],
         cvBullets: [
           'Armé una CLI en Python sin dependencias en runtime para evaluar asistentes de IA con datasets JSONL, comprobaciones declarativas y métricas con intervalos de confianza.',
-          'Implementé controles absolutos y de regresión contra un baseline con huella SHA-256, y reportes HTML, Markdown y JSON para revisar cada caso.',
+          'Reportes en HTML, Markdown y JSON.',
           'Incluí un target RAG offline con BM25, un adaptador compatible con OpenAI, una GitHub Action, Docker y 291 tests con 99 % de cobertura.',
         ],
         status:
@@ -470,7 +470,7 @@ export const PROJECTS: ProjectEntry[] = [
         ],
         cvBullets: [
           'Built a zero-dependency Python CLI to evaluate AI assistants with JSONL datasets, declarative checks, and metrics with confidence intervals.',
-          'Implemented absolute and regression checks against a baseline fingerprinted with SHA-256, plus HTML, Markdown, and JSON reports for reviewing every case.',
+          'Reports in HTML, Markdown, and JSON.',
           'Included an offline BM25 RAG target, an OpenAI-compatible adapter, a GitHub Action, Docker, and 291 tests with 99% coverage.',
         ],
         status:
