@@ -436,15 +436,15 @@ export const PROJECTS: ProjectEntry[] = [
         solution:
           'Armé una CLI en Python que corre un dataset JSONL contra el asistente, puntúa cada respuesta y la compara contra un baseline versionado. Si no se cumple un control, devuelve código 1 y el CI frena el cambio; los reportes salen en HTML, Markdown y JSON.',
         technicalDetails: [
-          'Usa solo la biblioteca estándar de Python 3.12 (sin dependencias en runtime) para leer la configuración TOML y el dataset JSONL, ejecutar el target y calcular métricas con intervalos de confianza por bootstrap.',
-          'El target de demo es un buscador BM25 offline sobre 19 artículos de soporte, con umbral de abstención configurable; también incluye un adaptador para APIs compatibles con OpenAI, como Ollama.',
-          'Los controles pueden ser umbrales absolutos o caídas máximas frente al baseline, tanto generales como por categoría; el baseline guarda el SHA-256 del dataset y el nombre del target.',
-          'Escribe reportes HTML, Markdown y JSON —el HTML es autocontenido y trae filtros, buscador y modo claro/oscuro— y suma 291 tests con 99 % de cobertura, ruff, una GitHub Action y Docker.',
+          'Usa solo la biblioteca estándar de Python 3.12, sin dependencias en runtime, para leer la configuración y el dataset, correr el asistente y calcular las métricas.',
+          'Trae un asistente de demo que corre sin red ni claves y busca respuestas en artículos de soporte; también se puede conectar a una API compatible con OpenAI, como Ollama.',
+          'Compara cada corrida contra un baseline guardado y frena el CI si baja la proporción de casos aprobados o no se cumple algún control.',
+          'Escribe reportes en HTML, Markdown y JSON; el HTML se abre sin conexión y trae buscador, filtros y modo claro y oscuro.',
         ],
         cvBullets: [
-          'Armé una CLI en Python sin dependencias en runtime para evaluar asistentes de IA con datasets JSONL, comprobaciones declarativas y métricas con intervalos de confianza.',
+          'Armé una CLI en Python sin dependencias en runtime para evaluar asistentes de IA con datasets JSONL y comprobaciones por caso.',
           'Reportes en HTML, Markdown y JSON.',
-          'Incluí un target RAG offline con BM25, un adaptador compatible con OpenAI, una GitHub Action, Docker y 291 tests con 99 % de cobertura.',
+          'Incluí un asistente de demo sin red, un adaptador para APIs compatibles con OpenAI, una GitHub Action y Docker.',
         ],
         status:
           'La suite demo se corre en local sin claves ni red con python -m evalgate run --config evalsuite.toml.',
@@ -463,15 +463,15 @@ export const PROJECTS: ProjectEntry[] = [
         solution:
           'I built a Python CLI that runs a JSONL dataset against the assistant, scores each answer, and compares the results with a versioned baseline. When a check fails, it exits with code 1 and stops CI, and it writes the report in HTML, Markdown, and JSON.',
         technicalDetails: [
-          'It uses only the Python 3.12 standard library, with no runtime dependencies, to read TOML config and JSONL datasets, run the target, and compute metrics with bootstrap confidence intervals.',
-          'The demo target is an offline BM25 search over 19 support articles with a configurable abstention threshold; there is also an adapter for OpenAI-compatible APIs such as Ollama.',
-          'Checks can be absolute thresholds or maximum drops against the baseline, both overall and per category; the baseline stores the dataset SHA-256 and target name.',
-          'It writes HTML, Markdown, and JSON reports —the HTML is self-contained with filters, search, and light/dark mode— and has 291 tests with 99% coverage, ruff, a GitHub Action, and Docker.',
+          'It uses only the Python 3.12 standard library, with no runtime dependencies, to read the config and dataset, run the assistant, and calculate the metrics.',
+          'It includes a demo assistant that runs without network access or API keys and looks up answers in support articles; it can also connect to an OpenAI-compatible API such as Ollama.',
+          'It compares each run against a saved baseline and stops CI if the share of passing cases drops or a check fails.',
+          'It writes HTML, Markdown, and JSON reports; the HTML opens offline and has search, filters, and light/dark mode.',
         ],
         cvBullets: [
-          'Built a zero-dependency Python CLI to evaluate AI assistants with JSONL datasets, declarative checks, and metrics with confidence intervals.',
+          'Built a zero-dependency Python CLI to evaluate AI assistants with JSONL datasets and per-case checks.',
           'Reports in HTML, Markdown, and JSON.',
-          'Included an offline BM25 RAG target, an OpenAI-compatible adapter, a GitHub Action, Docker, and 291 tests with 99% coverage.',
+          'Included an offline demo assistant, an OpenAI-compatible adapter, a GitHub Action, and Docker.',
         ],
         status:
           'The demo suite runs locally with no API keys or network access: python -m evalgate run --config evalsuite.toml.',
