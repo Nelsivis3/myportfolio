@@ -428,7 +428,7 @@ export const PROJECTS: ProjectEntry[] = [
         subtitle: 'Evaluación de asistentes de IA antes de publicar cambios',
         cardSummary:
           'Armé EvalGate para evaluar asistentes de IA antes de publicar cambios: corre una suite de casos y frena el CI si no se cumplen los controles. La demo trae 52 casos y funciona sin claves ni red.',
-        period: 'Dic 2026',
+        period: 'Ene - 2026',
         overview:
           'EvalGate compara las respuestas de un asistente contra un baseline y revisa 10 controles configurables, desde la cantidad mínima de casos hasta la latencia. También genera un informe HTML autocontenido para revisar cada caso.',
         problem:
@@ -455,7 +455,7 @@ export const PROJECTS: ProjectEntry[] = [
         subtitle: 'Check AI assistants before shipping changes',
         cardSummary:
           'I built EvalGate to evaluate AI assistants before shipping changes: it runs a suite of cases and stops CI when a check fails. The demo ships with 52 cases and runs without API keys or network access.',
-        period: 'Dec 2026',
+        period: 'Jan - 2026',
         overview:
           "EvalGate compares an assistant's answers against a baseline and checks 10 configurable rules, from the minimum number of cases to latency. It also builds a self-contained HTML report so you can review every case.",
         problem:
